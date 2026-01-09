@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Assistant - JobInTech Éducation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Styles spécifiques au chatbot */
+        
+        .chatbot-header {
+            background: linear-gradient(135deg, #1abc9c, #16a085);
+            color: white;
+            padding: 80px 0 60px;
+            margin-top: 70px;
+            text-align: center;
+        }
+        
+        .chatbot-header h1 {
+            color: white;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .chatbot-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .chatbot-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin: 40px auto 60px;
+            max-width: 1200px;
+            padding: 0 20px;
+        }
+        /* Sidebar */
+        
+        .chat-sidebar {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .sidebar-title i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+        
+        .quick-questions {
+            margin-bottom: 30px;
+        }
+        
+        .quick-questions h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .question-chip {
+            display: inline-block;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 20px;
+            padding: 10px 15px;
+            margin: 0 8px 10px 0;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        
+        .question-chip:hover {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+        
+        .chat-topics h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .topic-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .topic-item:hover {
+            background-color: rgba(26, 188, 156, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .topic-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .topic-item.active .topic-icon {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .topic-name {
+            font-weight: 500;
+        }
+        
+        .topic-count {
+            margin-left: auto;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            background-color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+        }
+        /* Chat principal */
+        
+        .chat-main {
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            height: 700px;
+        }
+        
+        .chat-header {
+            padding: 20px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .chat-bot-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .bot-avatar {
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .bot-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .bot-status {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #2ecc71;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        
+        .chat-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .chat-action-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        /* Messages */
+        
+        .chat-messages {
+            flex-grow: 1;
+            padding: 25px;
+            overflow-y: auto;
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message {
+            max-width: 75%;
+            margin-bottom: 20px;
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .message.bot {
+            align-self: flex-start;
+        }
+        
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+        
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .message.bot .message-avatar {
+            background-color: var(--accent-color);
+            color: white;
+            margin-right: 15px;
+        }
+        
+        .message.user .message-avatar {
+            background-color: var(--secondary-color);
+            color: white;
+            margin-left: 15px;
+        }
+        
+        .message-content {
+            padding: 15px 20px;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message.bot .message-content {
+            background-color: white;
+            border-top-left-radius: 5px;
+            color: var(--text-color);
+        }
+        
+        .message.user .message-content {
+            background-color: var(--secondary-color);
+            color: white;
+            border-top-right-radius: 5px;
+        }
+        
+        .message-text {
+            line-height: 1.5;
+        }
+        
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 8px;
+            text-align: right;
+        }
+        
+        .message-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .message-option {
+            background-color: rgba(26, 188, 156, 0.1);
+            border: 1px solid rgba(26, 188, 156, 0.2);
+            border-radius: 15px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .message-option:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        /* Input */
+        
+        .chat-input-container {
+            padding: 20px 25px;
+            border-top: 1px solid #eee;
+            background-color: white;
+        }
+        
+        .chat-input-form {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .input-wrapper {
+            flex-grow: 1;
+            position: relative;
+        }
+        
+        .chat-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-family: 'Roboto', sans-serif;
+            resize: none;
+            max-height: 120px;
+            min-height: 60px;
+            line-height: 1.5;
+        }
+        
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.2);
+        }
+        
+        .input-actions {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .input-action-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .input-action-btn:hover {
+            color: var(--accent-color);
+        }
+        
+        .send-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        
+        .send-btn:hover {
+            background-color: #16a085;
+            transform: scale(1.05);
+        }
+        
+        .send-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        /* Suggestions */
+        
+        .chat-suggestions {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+        
+        .suggestions-title {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .suggestions-title i {
+            margin-right: 8px;
+        }
+        
+        .suggestions-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .suggestion-btn {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .suggestion-btn:hover {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+        /* Typing indicator */
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: white;
+            border-radius: 20px;
+            border-top-left-radius: 5px;
+            width: fit-content;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ccc;
+            border-radius: 50%;
+            margin: 0 3px;
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing-dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+        /* Réponses avec contenu riche */
+        
+        .rich-content {
+            margin-top: 15px;
+        }
+        
+        .model-diagram {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .diagram-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .diagram-element {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 8px;
+            background-color: white;
+            border-radius: 5px;
+        }
+        
+        .diagram-arrow {
+            text-align: center;
+            margin: 10px 0;
+            color: var(--text-light);
+        }
+        
+        .diagram-arrow i {
+            font-size: 1.5rem;
+        }
+        
+        .course-card-mini {
+            background-color: white;
+            border: 1px solid #eee;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .course-card-mini:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        .course-card-mini h4 {
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+        
+        .course-card-mini p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+        
+        .course-link {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        
+        .course-link i {
+            margin-left: 5px;
+            transition: var(--transition);
+        }
+        
+        .course-card-mini:hover .course-link i {
+            transform: translateX(5px);
+        }
+        /* Responsive */
+        
+        @media (max-width: 992px) {
+            .chatbot-container {
+                grid-template-columns: 1fr;
+            }
+            .chat-sidebar {
+                position: static;
+                margin-bottom: 30px;
+            }
+            .chat-main {
+                height: 600px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .chatbot-header h1 {
+                font-size: 2.2rem;
+            }
+            .message {
+                max-width: 85%;
+            }
+            .chat-input-form {
+                flex-direction: column;
+            }
+            .send-btn {
+                align-self: flex-end;
+                width: 50px;
+                height: 50px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .chat-header {
+                padding: 15px;
+            }
+            .bot-avatar {
+                width: 40px;
+                height: 40px;
+                margin-right: 10px;
+            }
+            .bot-name {
+                font-size: 1rem;
+            }
+            .chat-messages {
+                padding: 15px;
+            }
+            .message {
+                max-width: 90%;
+            }
+            .message-avatar {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+            .message.bot .message-avatar {
+                margin-right: 10px;
+            }
+            .message.user .message-avatar {
+                margin-left: 10px;
+            }
+            .message-content {
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-comments"></i>
+                <span>JobInTech<span class="logo-highlight">Édu</span></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="cours.html"><i class="fas fa-book-open"></i> Cours</a></li>
+                <li><a href="resume-cours.html"><i class="fas fa-file-alt"></i> Résumés</a></li>
+                <li><a href="chat.html" class="active"><i class="fas fa-robot"></i> Chatbot</a></li>
+                <li><a href="login.html" class="btn-login"><i class="fas fa-sign-in-alt"></i> Connexion</a></li>
+                <li><a href="register.html" class="btn-register"><i class="fas fa-user-plus"></i> Inscription</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Chatbot -->
+    <header class="chatbot-header">
+        <div class="container">
+            <h1>Assistant Virtuel JobInTech</h1>
+            <p>Posez vos questions sur les modèles de communication, les cours, les ressources pédagogiques et obtenez des réponses instantanées.</p>
+        </div>
+    </header>
+
+    <!-- Container principal -->
+    <div class="chatbot-container">
+        <!-- Sidebar -->
+        <aside class="chat-sidebar">
+            <div class="sidebar-title">
+                <i class="fas fa-lightbulb"></i>
+                <h2>Questions rapides</h2>
+            </div>
+
+            <div class="quick-questions">
+                <h3>Cliquez pour poser une question :</h3>
+                <div class="question-chip" data-question="Qu'est-ce que le modèle de Shannon et Weaver ?">
+                    Modèle Shannon-Weaver
+                </div>
+                <div class="question-chip" data-question="Expliquez le modèle OSI">
+                    Modèle OSI
+                </div>
+                <div class="question-chip" data-question="Quelles sont les sessions disponibles ?">
+                    Sessions disponibles
+                </div>
+                <div class="question-chip" data-question="Comment créer un schéma de communication ?">
+                    Créer un schéma
+                </div>
+                <div class="question-chip" data-question="Quels sont les cours de pédagogie ?">
+                    Cours pédagogie
+                </div>
+                <div class="question-chip" data-question="Différence entre communication synchrone et asynchrone">
+                    Synchrone vs asynchrone
+                </div>
+            </div>
+
+            <div class="chat-topics">
+                <h3>Thématiques de discussion</h3>
+                <div class="topic-item active" data-topic="all">
+                    <div class="topic-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <span class="topic-name">Tous les sujets</span>
+                    <span class="topic-count">12</span>
+                </div>
+                <div class="topic-item" data-topic="theorie">
+                    <div class="topic-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <span class="topic-name">Théorie</span>
+                    <span class="topic-count">4</span>
+                </div>
+                <div class="topic-item" data-topic="modeles">
+                    <div class="topic-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <span class="topic-name">Modèles</span>
+                    <span class="topic-count">5</span>
+                </div>
+                <div class="topic-item" data-topic="cours">
+                    <div class="topic-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span class="topic-name">Cours</span>
+                    <span class="topic-count">3</span>
+                </div>
+                <div class="topic-item" data-topic="pratique">
+                    <div class="topic-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <span class="topic-name">Pratique</span>
+                    <span class="topic-count">3</span>
+                </div>
+            </div>
+
+            <div class="sidebar-info" style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; font-size: 0.85rem; color: var(--text-light);">
+                <p><i class="fas fa-info-circle" style="margin-right: 8px;"></i> Le chatbot utilise l'IA pour répondre à vos questions sur les modèles de communication.</p>
+            </div>
+        </aside>
+
+        <!-- Chat principal -->
+        <main class="chat-main">
+            <!-- En-tête du chat -->
+            <div class="chat-header">
+                <div class="chat-bot-info">
+                    <div class="bot-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <div class="bot-name">Assistant JobInTech</div>
+                        <div class="bot-status">
+                            <span class="status-dot"></span> En ligne • Assistant IA spécialisé en communication
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button class="chat-action-btn" id="clearChat" title="Effacer la conversation">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <button class="chat-action-btn" id="toggleSound" title="Activer/désactiver le son">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <button class="chat-action-btn" id="helpBtn" title="Aide">
+                        <i class="fas fa-question-circle"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- Message de bienvenue -->
+                <div class="message bot">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            <strong>👋 Bonjour ! Je suis l'assistant virtuel de JobInTech Éducation.</strong><br><br> Je peux vous aider à :
+                            <ul style="margin-top: 10px; padding-left: 20px;">
+                                <li>Expliquer les modèles de communication</li>
+                                <li>Vous orienter vers les cours disponibles</li>
+                                <li>Répondre à vos questions pédagogiques</li>
+                                <li>Vous aider avec les ressources du site</li>
+                            </ul>
+                            <p style="margin-top: 15px;">Par quoi souhaitez-vous commencer ?</p>
+                        </div>
+                        <div class="message-time" id="welcomeTime">À l'instant</div>
+
+                        <div class="message-options">
+                            <div class="message-option" data-question="Modèles de communication">Modèles de communication</div>
+                            <div class="message-option" data-question="Cours disponibles">Cours disponibles</div>
+                            <div class="message-option" data-question="Comment utiliser le site">Utiliser le site</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestions -->
+            <div class="chat-suggestions" id="chatSuggestions">
+                <div class="suggestions-title">
+                    <i class="fas fa-bolt"></i> Suggestions :
+                </div>
+                <div class="suggestions-container">
+                    <button class="suggestion-btn" data-question="Explique le modèle de Shannon et Weaver">Shannon-Weaver</button>
+                    <button class="suggestion-btn" data-question="Qu'est-ce que le modèle OSI ?">Modèle OSI</button>
+                    <button class="suggestion-btn" data-question="Différence entre communication verbale et non verbale">Verbal vs non verbal</button>
+                    <button class="suggestion-btn" data-question="Comment ajouter un schéma dans un cours ?">Ajouter un schéma</button>
+                </div>
+            </div>
+
+            <!-- Input -->
+            <div class="chat-input-container">
+                <form class="chat-input-form" id="chatForm">
+                    <div class="input-wrapper">
+                        <textarea class="chat-input" id="messageInput" placeholder="Tapez votre message ici..." rows="1"></textarea>
+                        <div class="input-actions">
+                            <button type="button" class="input-action-btn" id="emojiBtn" title="Insérer un emoji">
+                                <i class="far fa-smile"></i>
+                            </button>
+                            <button type="button" class="input-action-btn" id="attachBtn" title="Joindre un fichier">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="send-btn" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Section informations -->
+    <section class="presentation" style="padding-top: 40px; padding-bottom: 80px;">
+        <div class="container">
+            <h2 class="section-title">Comment utiliser l'assistant</h2>
+            <div class="presentation-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3>Posez vos questions</h3>
+                    <p>Interrogez le chatbot sur n'importe quel sujet lié aux modèles de communication, à l'informatique ou à la pédagogie.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Obtenez des explications</h3>
+                    <p>Recevez des réponses détaillées avec exemples, schémas et références vers les cours pertinents.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3>Accédez aux ressources</h3>
+                    <p>Le chatbot vous oriente vers les cours, exercices et outils appropriés pour approfondir vos connaissances.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-section">
+                <h3>JobInTech Éducation</h3>
+                <p>Plateforme dédiée à l'enseignement des modèles de communication appliqués à l'informatique et à la pédagogie.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="cours.html">Cours en ligne</a></li>
+                    <li><a href="resume-cours.html">Résumés</a></li>
+                    <li><a href="chat.html">Chatbot</a></li>
+                    <li><a href="schema-editor.html">Éditeur de schémas</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Assistance</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Centre d'aide</a></li>
+                    <li><a href="#">Contact support</a></li>
+                    <li><a href="#">Documentation</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul class="contact-info">
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Rue de l'Éducation, Paris</li>
+                    <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                    <li><i class="fas fa-envelope"></i> contact@jobintech-education.fr</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2023 JobInTech Éducation. Tous droits réservés. | Projet de la collectif et le commerce</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+
+</html>

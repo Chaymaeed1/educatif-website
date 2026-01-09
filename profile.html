@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil - JobInTech Éducation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Styles spécifiques au profil */
+        
+        .profile-header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 80px 0 40px;
+            margin-top: 70px;
+            position: relative;
+        }
+        
+        .profile-header-container {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            overflow: hidden;
+        }
+        
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-info h1 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .profile-role {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        /* Navigation du profil */
+        
+        .profile-nav {
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 70px;
+            z-index: 100;
+        }
+        
+        .profile-nav-container {
+            display: flex;
+            overflow-x: auto;
+        }
+        
+        .profile-nav-link {
+            padding: 20px 25px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .profile-nav-link:hover {
+            color: var(--accent-color);
+            background-color: rgba(26, 188, 156, 0.05);
+        }
+        
+        .profile-nav-link.active {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+            background-color: rgba(26, 188, 156, 0.05);
+        }
+        /* Contenu du profil */
+        
+        .profile-content {
+            padding: 40px 0 80px;
+        }
+        
+        .profile-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .profile-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section-header h2 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+        /* Section Vue d'ensemble */
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .overview-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .overview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .overview-card-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(26, 188, 156, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+        
+        .overview-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .overview-card p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .progress-container {
+            margin-top: 20px;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent-color);
+            width: 0%;
+            transition: width 1s ease;
+        }
+        /* Section Informations */
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .info-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .info-card h3 {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            color: var(--primary-color);
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .info-value {
+            color: var(--text-light);
+        }
+        
+        .info-actions {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 15px;
+        }
+        /* Section Mes Cours */
+        
+        .courses-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .course-tab {
+            padding: 10px 20px;
+            background-color: #f8f9fa;
+            border: 1px solid #eee;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .course-tab.active {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+        
+        .user-courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .user-course-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .user-course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .user-course-image {
+            height: 150px;
+            background-color: #f5f7fa;
+            overflow: hidden;
+        }
+        
+        .user-course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .user-course-card:hover .user-course-image img {
+            transform: scale(1.05);
+        }
+        
+        .user-course-content {
+            padding: 20px;
+        }
+        
+        .user-course-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .user-course-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+        
+        .user-course-progress {
+            margin-top: 15px;
+        }
+        /* Section Statistiques */
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .stat-number-lg {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin: 20px 0;
+        }
+        
+        .stat-change {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+        
+        .stat-change.positive {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+        }
+        
+        .stat-change.negative {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: #c0392b;
+        }
+        /* Section Paramètres */
+        
+        .settings-form {
+            max-width: 800px;
+        }
+        
+        .form-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .form-section h3 {
+            margin-bottom: 25px;
+            color: var(--primary-color);
+        }
+        
+        .avatar-upload {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .avatar-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #eee;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .avatar-change {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            text-align: center;
+            padding: 5px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        
+        .avatar-upload input {
+            display: none;
+        }
+        
+        .notification-settings {
+            margin-top: 30px;
+        }
+        
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notification-info h4 {
+            margin-bottom: 5px;
+        }
+        
+        .notification-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+        }
+        
+        input:checked+.slider {
+            background-color: var(--accent-color);
+        }
+        
+        input:checked+.slider:before {
+            transform: translateX(30px);
+        }
+        
+        .slider.round {
+            border-radius: 34px;
+        }
+        
+        .slider.round:before {
+            border-radius: 50%;
+        }
+        /* Modal de changement d'avatar */
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 500px;
+            animation: modalSlideIn 0.3s ease;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-body {
+            padding: 25px;
+        }
+        
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+        /* Responsive */
+        
+        @media (max-width: 992px) {
+            .profile-header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .profile-stats {
+                justify-content: center;
+            }
+            .overview-grid,
+            .info-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .profile-header {
+                padding: 60px 0 30px;
+            }
+            .profile-avatar {
+                width: 120px;
+                height: 120px;
+                font-size: 3rem;
+            }
+            .profile-info h1 {
+                font-size: 2rem;
+            }
+            .profile-nav-container {
+                flex-wrap: wrap;
+            }
+            .profile-nav-link {
+                padding: 15px 20px;
+                flex: 1;
+                min-width: 140px;
+                justify-content: center;
+            }
+            .avatar-upload {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .user-courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-comments"></i>
+                <span>JobInTech<span class="logo-highlight">Édu</span></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="cours.html"><i class="fas fa-book-open"></i> Cours</a></li>
+                <li><a href="profile.html" class="active"><i class="fas fa-user"></i> Mon Profil</a></li>
+                <li><a href="chat.html"><i class="fas fa-robot"></i> Chatbot</a></li>
+                <li><a href="schema-editor.html"><i class="fas fa-project-diagram"></i> Schémas</a></li>
+                <li><a href="#" id="logoutBtn" class="btn-login"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header du profil -->
+    <header class="profile-header">
+        <div class="container">
+            <div class="profile-header-container">
+                <div class="profile-avatar" id="profileAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="profile-info">
+                    <h1 id="profileName">Marie Dubois</h1>
+                    <span class="profile-role" id="profileRole">Professeur</span>
+                    <p id="profileBio">Enseignante en communication et développement personnel. Passionnée par le partage de connaissances.</p>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="coursesCount">7</span>
+                            <span class="stat-label">Cours créés</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="studentsCount">142</span>
+                            <span class="stat-label">Étudiants</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="completionRate">92%</span>
+                            <span class="stat-label">Taux de complétion</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="memberSince">2023</span>
+                            <span class="stat-label">Membre depuis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation du profil -->
+    <nav class="profile-nav">
+        <div class="container profile-nav-container">
+            <a href="#overview" class="profile-nav-link active" data-section="overview">
+                <i class="fas fa-chart-line"></i> Vue d'ensemble
+            </a>
+            <a href="#information" class="profile-nav-link" data-section="information">
+                <i class="fas fa-user-circle"></i> Informations
+            </a>
+            <a href="#courses" class="profile-nav-link" data-section="courses">
+                <i class="fas fa-book-open"></i> Mes Cours
+            </a>
+            <a href="#stats" class="profile-nav-link" data-section="stats">
+                <i class="fas fa-chart-bar"></i> Statistiques
+            </a>
+            <a href="#settings" class="profile-nav-link" data-section="settings">
+                <i class="fas fa-cog"></i> Paramètres
+            </a>
+            <a href="#activity" class="profile-nav-link" data-section="activity">
+                <i class="fas fa-history"></i> Activité récente
+            </a>
+        </div>
+    </nav>
+
+    <!-- Contenu du profil -->
+    <section class="profile-content">
+        <div class="container">
+            <!-- Vue d'ensemble -->
+            <div id="overview" class="profile-section active">
+                <div class="section-header">
+                    <h2>Vue d'ensemble</h2>
+                    <button class="btn btn-primary" id="refreshOverview">
+                        <i class="fas fa-sync-alt"></i> Actualiser
+                    </button>
+                </div>
+
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <div class="overview-card-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Progression globale</h3>
+                        <p>Votre avancement dans tous les cours que vous suivez</p>
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span>Complétion</span>
+                                <span>78%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="overview-card-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3>Réussites</h3>
+                        <p>Certificats et badges obtenus</p>
+                        <div style="margin-top: 20px;">
+                            <div style="display: flex; gap: 15px; align-items: center;">
+                                <div style="width: 50px; height: 50px; background-color: #FFD700; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-award"></i>
+                                </div>
+                                <div>
+                                    <h4 style="margin: 0; font-size: 1.1rem;">Expert en Communication</h4>
+                                    <p style="margin: 5px 0 0; color: var(--text-light); font-size: 0.9rem;">Obtenu le 15/12/2023</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="overview-card-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h3>Prochaines sessions</h3>
+                        <p>Vos prochains rendez-vous et deadlines</p>
+                        <div style="margin-top: 20px;">
+                            <div style="padding: 15px; background-color: #f8f9fa; border-radius: var(--border-radius); margin-bottom: 10px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <h4 style="margin: 0; font-size: 1rem;">Atelier communication</h4>
+                                        <p style="margin: 5px 0 0; color: var(--text-light); font-size: 0.9rem;">Aujourd'hui, 14h30</p>
+                                    </div>
+                                    <span style="background-color: var(--accent-color); color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.8rem;">En ligne</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="overview-card-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Activité récente</h3>
+                        <p>Vos dernières interactions sur la plateforme</p>
+                        <div style="margin-top: 20px;">
+                            <div style="display: flex; align-items: flex-start; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #f0f0f0;">
+                                <div style="width: 40px; height: 40px; background-color: var(--accent-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; margin-right: 15px; flex-shrink: 0;">
+                                    <i class="fas fa-comment"></i>
+                                </div>
+                                <div>
+                                    <p style="margin: 0; font-size: 0.95rem;">Vous avez commenté le cours "Gestion d'équipe"</p>
+                                    <p style="margin: 5px 0 0; color: var(--text-light); font-size: 0.85rem;">Il y a 2 heures</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-header" style="margin-top: 50px;">
+                    <h2>Cours en vedette</h2>
+                </div>
+
+                <div class="user-courses-grid">
+                    <!-- Les cours vedettes seront générés dynamiquement -->
+                </div>
+            </div>
+
+            <!-- Informations personnelles -->
+            <div id="information" class="profile-section">
+                <div class="section-header">
+                    <h2>Informations personnelles</h2>
+                    <button class="btn btn-primary" id="editProfileBtn">
+                        <i class="fas fa-edit"></i> Modifier le profil
+                    </button>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Informations de base</h3>
+                        <div class="info-item">
+                            <span class="info-label">Nom complet</span>
+                            <span class="info-value" id="infoFullName">Marie Dubois</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Email</span>
+                            <span class="info-value" id="infoEmail">marie.dubois@email.com</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Téléphone</span>
+                            <span class="info-value" id="infoPhone">+33 6 12 34 56 78</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Date de naissance</span>
+                            <span class="info-value" id="infoBirthdate">15/03/1985</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Genre</span>
+                            <span class="info-value" id="infoGender">Féminin</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Informations professionnelles</h3>
+                        <div class="info-item">
+                            <span class="info-label">Rôle</span>
+                            <span class="info-value" id="infoRole">Professeur</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Spécialisation</span>
+                            <span class="info-value" id="infoSpecialization">Communication et développement personnel</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Organisation</span>
+                            <span class="info-value" id="infoOrganization">Université de Paris</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Années d'expérience</span>
+                            <span class="info-value" id="infoExperience">12 ans</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Site web</span>
+                            <span class="info-value" id="infoWebsite">www.mariedubois.fr</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Localisation</h3>
+                        <div class="info-item">
+                            <span class="info-label">Pays</span>
+                            <span class="info-value" id="infoCountry">France</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Ville</span>
+                            <span class="info-value" id="infoCity">Paris</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Adresse</span>
+                            <span class="info-value" id="infoAddress">123 Rue de l'Éducation</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Code postal</span>
+                            <span class="info-value" id="infoZipCode">75015</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Fuseau horaire</span>
+                            <span class="info-value" id="infoTimezone">UTC+1 (Paris)</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>À propos de moi</h3>
+                        <p id="infoBio" style="line-height: 1.6; color: var(--text-color);">
+                            Enseignante passionnée par le développement des compétences en communication et en gestion d'équipe. Je crois en l'apprentissage continu et partage mes connaissances à travers des cours interactifs et des ateliers pratiques. Mon objectif est d'aider les
+                            professionnels à développer leur potentiel et à exceller dans leurs carrières.
+                        </p>
+                        <div class="info-actions">
+                            <button class="btn btn-secondary" id="downloadCV">
+                                <i class="fas fa-download"></i> Télécharger CV
+                            </button>
+                            <button class="btn btn-secondary" id="shareProfile">
+                                <i class="fas fa-share-alt"></i> Partager profil
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mes Cours -->
+            <div id="courses" class="profile-section">
+                <div class="section-header">
+                    <h2>Mes Cours</h2>
+                    <button class="btn btn-primary" onclick="window.location.href='cours.html'">
+                        <i class="fas fa-plus-circle"></i> Créer un nouveau cours
+                    </button>
+                </div>
+
+                <div class="courses-tabs">
+                    <div class="course-tab active" data-course-filter="all">Tous les cours</div>
+                    <div class="course-tab" data-course-filter="published">Publiés</div>
+                    <div class="course-tab" data-course-filter="draft">Brouillons</div>
+                    <div class="course-tab" data-course-filter="archived">Archivés</div>
+                    <div class="course-tab" data-course-filter="enrolled">Inscrit</div>
+                    <div class="course-tab" data-course-filter="completed">Terminés</div>
+                </div>
+
+                <div class="user-courses-grid" id="userCoursesContainer">
+                    <!-- Les cours de l'utilisateur seront générés dynamiquement -->
+                </div>
+            </div>
+
+            <!-- Statistiques -->
+            <div id="stats" class="profile-section">
+                <div class="section-header">
+                    <h2>Statistiques</h2>
+                    <div style="display: flex; gap: 10px;">
+                        <select class="filter-select" id="statsPeriod" style="padding: 8px 15px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                            <option value="week">Cette semaine</option>
+                            <option value="month" selected>Ce mois</option>
+                            <option value="quarter">Ce trimestre</option>
+                            <option value="year">Cette année</option>
+                            <option value="all">Tout le temps</option>
+                        </select>
+                        <button class="btn btn-secondary" id="exportStats">
+                            <i class="fas fa-file-export"></i> Exporter
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Engagement</h3>
+                        <div class="stat-number-lg" id="engagementRate">87%</div>
+                        <p>Taux d'engagement moyen dans vos cours</p>
+                        <span class="stat-change positive">+5% vs mois dernier</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Temps d'apprentissage</h3>
+                        <div class="stat-number-lg" id="learningTime">42h</div>
+                        <p>Temps total passé sur la plateforme</p>
+                        <span class="stat-change positive">+12h vs mois dernier</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Certifications</h3>
+                        <div class="stat-number-lg" id="certificationsCount">8</div>
+                        <p>Certificats obtenus</p>
+                        <span class="stat-change positive">+2 ce mois-ci</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Interactions</h3>
+                        <div class="stat-number-lg" id="interactionsCount">156</div>
+                        <p>Commentaires et questions publiés</p>
+                        <span class="stat-change positive">+24 ce mois-ci</span>
+                    </div>
+                </div>
+
+                <div class="section-header" style="margin-top: 50px;">
+                    <h2>Progression détaillée</h2>
+                </div>
+
+                <div style="background-color: white; border-radius: var(--border-radius); padding: 30px; box-shadow: var(--shadow);">
+                    <h3 style="margin-bottom: 20px;">Activité par jour</h3>
+                    <div style="height: 200px; display: flex; align-items: flex-end; gap: 10px; margin-top: 30px;">
+                        <!-- Graphique de progression simplifié -->
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <div style="width: 80%; background-color: var(--accent-color); border-radius: 5px 5px 0 0;" id="day1"></div>
+                            <span style="margin-top: 10px; font-size: 0.9rem;">Lun</span>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <div style="width: 80%; background-color: var(--accent-color); border-radius: 5px 5px 0 0; height: 120px;"></div>
+                            <span style="margin-top: 10px; font-size: 0.9rem;">Mar</span>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <div style="width: 80%; background-color: var(--accent-color); border-radius: 5px 5px 0 0; height: 150px;"></div>
+                            <span style="margin-top: 10px; font-size: 0.9rem;">Mer</span>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <div style="width: 80%; background-color: var(--accent-color); border-radius: 5px 5px 0 0; height: 180px;"></div>
+                            <span style="margin-top: 10px; font-size: 0.9rem;">Jeu</span>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <div style="width: 80%; background-color: var(--accent-color); border-radius: 5px 5px 0 0; height: 100px;"></div>
+                            <span style="margin-top: 10px; font-size: 0.9rem;">Ven</span>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <div style="width: 80%; background-color: var(--accent-color); border-radius: 5px 5px 0 0; height: 80px;"></div>
+                            <span style="margin-top: 10px; font-size: 0.9rem;">Sam</span>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <div style="width: 80%; background-color: var(--accent-color); border-radius: 5px 5px 0 0; height: 60px;"></div>
+                            <span style="margin-top: 10px; font-size: 0.9rem;">Dim</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paramètres -->
+            <div id="settings" class="profile-section">
+                <div class="section-header">
+                    <h2>Paramètres du compte</h2>
+                </div>
+
+                <div class="settings-form">
+                    <div class="form-section">
+                        <h3>Photo de profil</h3>
+                        <div class="avatar-upload">
+                            <div class="avatar-preview" id="avatarPreview">
+                                <i class="fas fa-user" style="font-size: 4rem; color: #ccc; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);"></i>
+                                <div class="avatar-change" id="changeAvatarBtn">
+                                    Changer
+                                </div>
+                                <input type="file" id="avatarInput" accept="image/*">
+                            </div>
+                            <div>
+                                <h4>Personnalisez votre avatar</h4>
+                                <p style="color: var(--text-light); margin: 10px 0 20px;">
+                                    Téléchargez une nouvelle photo de profil. Formats acceptés : JPG, PNG, GIF (max 5MB).
+                                </p>
+                                <button class="btn btn-secondary" id="removeAvatarBtn">
+                                    <i class="fas fa-trash-alt"></i> Supprimer la photo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Informations personnelles</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                            <div class="form-group">
+                                <label>Prénom</label>
+                                <input type="text" id="settingsFirstName" value="Marie" style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                            </div>
+                            <div class="form-group">
+                                <label>Nom</label>
+                                <input type="text" id="settingsLastName" value="Dubois" style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label>Email</label>
+                            <input type="email" id="settingsEmail" value="marie.dubois@email.com" style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label>Téléphone</label>
+                            <input type="tel" id="settingsPhone" value="+33 6 12 34 56 78" style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                        </div>
+                        <div class="form-group">
+                            <label>Biographie</label>
+                            <textarea id="settingsBio" rows="4" style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: var(--border-radius);">Enseignante passionnée par le développement des compétences en communication et en gestion d'équipe.</textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Sécurité</h3>
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="margin-bottom: 15px;">Mot de passe</h4>
+                            <button class="btn btn-secondary" id="changePasswordBtn">
+                                <i class="fas fa-key"></i> Changer le mot de passe
+                            </button>
+                        </div>
+                        <div class="notification-settings">
+                            <h4 style="margin-bottom: 15px;">Sécurité du compte</h4>
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Connexion à deux facteurs</h4>
+                                    <p>Ajoutez une couche de sécurité supplémentaire à votre compte</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="twoFactorToggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Notifications de sécurité</h4>
+                                    <p>Recevez des alertes pour les activités suspectes</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="securityNotificationsToggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Notifications</h3>
+                        <div class="notification-settings">
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Notifications par email</h4>
+                                    <p>Recevez des mises à jour par email</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="emailNotificationsToggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Nouveaux cours</h4>
+                                    <p>Soyez informé des nouveaux cours publiés</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="newCoursesToggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Commentaires et réponses</h4>
+                                    <p>Recevez des notifications pour les interactions</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="commentsToggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Annonces importantes</h4>
+                                    <p>Informations sur les mises à jour de la plateforme</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="announcementsToggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Préférences</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                            <div class="form-group">
+                                <label>Langue</label>
+                                <select id="languageSelect" style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                                    <option value="fr" selected>Français</option>
+                                    <option value="en">English</option>
+                                    <option value="es">Español</option>
+                                    <option value="de">Deutsch</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Fuseau horaire</label>
+                                <select id="timezoneSelect" style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                                    <option value="europe/paris" selected>UTC+1 (Paris)</option>
+                                    <option value="europe/london">UTC+0 (London)</option>
+                                    <option value="america/new_york">UTC-5 (New York)</option>
+                                    <option value="asia/tokyo">UTC+9 (Tokyo)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label>Thème</label>
+                            <div style="display: flex; gap: 15px; margin-top: 10px;">
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <input type="radio" name="theme" value="light" checked style="margin-right: 8px;">
+                                    <span>Clair</span>
+                                </label>
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <input type="radio" name="theme" value="dark" style="margin-right: 8px;">
+                                    <span>Sombre</span>
+                                </label>
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <input type="radio" name="theme" value="auto" style="margin-right: 8px;">
+                                    <span>Automatique</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section" style="border: 2px solid #f8d7da; background-color: #f8f9fa;">
+                        <h3 style="color: #721c24;">Zone de danger</h3>
+                        <p style="color: var(--text-light); margin-bottom: 20px;">
+                            Ces actions sont irréversibles. Veuillez procéder avec prudence.
+                        </p>
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <button class="btn btn-danger" id="deactivateAccountBtn">
+                                <i class="fas fa-user-slash"></i> Désactiver le compte
+                            </button>
+                            <button class="btn btn-danger" id="deleteAccountBtn">
+                                <i class="fas fa-trash-alt"></i> Supprimer définitivement le compte
+                            </button>
+                            <button class="btn btn-secondary" id="exportDataBtn">
+                                <i class="fas fa-download"></i> Exporter mes données
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 40px;">
+                        <button class="btn btn-secondary" id="cancelSettingsBtn">
+                            Annuler
+                        </button>
+                        <button class="btn btn-primary" id="saveSettingsBtn">
+                            <i class="fas fa-save"></i> Enregistrer les modifications
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activité récente -->
+            <div id="activity" class="profile-section">
+                <div class="section-header">
+                    <h2>Activité récente</h2>
+                    <button class="btn btn-secondary" id="clearActivityBtn">
+                        <i class="fas fa-trash-alt"></i> Effacer l'historique
+                    </button>
+                </div>
+
+                <div style="background-color: white; border-radius: var(--border-radius); padding: 30px; box-shadow: var(--shadow);">
+                    <div id="activityTimeline">
+                        <!-- L'activité sera générée dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de changement d'avatar -->
+    <div class="modal" id="avatarModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Changer la photo de profil</h3>
+                <button class="close-modal" id="closeAvatarModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <div style="width: 150px; height: 150px; border-radius: 50%; border: 3px solid #eee; margin: 0 auto 20px; overflow: hidden;" id="avatarModalPreview">
+                        <i class="fas fa-user" style="font-size: 5rem; color: #ccc; line-height: 150px;"></i>
+                    </div>
+                    <p style="color: var(--text-light);">Aperçu de votre nouvelle photo de profil</p>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 10px; font-weight: 500;">Télécharger une image</label>
+                    <div style="border: 2px dashed #ddd; border-radius: var(--border-radius); padding: 30px; text-align: center; cursor: pointer;" id="avatarDropZone">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 15px;"></i>
+                        <p>Glissez-déposez votre image ici ou cliquez pour sélectionner</p>
+                        <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 10px;">
+                            Formats acceptés : JPG, PNG, GIF (max 5MB)
+                        </p>
+                        <input type="file" id="modalAvatarInput" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+                    <h4 style="margin-bottom: 15px;">Ou choisissez un avatar par défaut</h4>
+                    <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                        <div class="default-avatar" data-avatar="1" style="width: 60px; height: 60px; border-radius: 50%; background-color: var(--accent-color); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; cursor: pointer;">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="default-avatar" data-avatar="2" style="width: 60px; height: 60px; border-radius: 50%; background-color: #3498db; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; cursor: pointer;">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="default-avatar" data-avatar="3" style="width: 60px; height: 60px; border-radius: 50%; background-color: #e74c3c; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; cursor: pointer;">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="default-avatar" data-avatar="4" style="width: 60px; height: 60px; border-radius: 50%; background-color: #9b59b6; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; cursor: pointer;">
+                            <i class="fas fa-user-ninja"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelAvatarBtn">Annuler</button>
+                <button class="btn btn-primary" id="saveAvatarBtn">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-section">
+                <h3>JobInTech Éducation</h3>
+                <p>Développez vos compétences professionnelles avec nos cours personnalisés.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Mon Compte</h3>
+                <ul>
+                    <li><a href="profile.html#overview">Vue d'ensemble</a></li>
+                    <li><a href="profile.html#courses">Mes Cours</a></li>
+                    <li><a href="profile.html#stats">Statistiques</a></li>
+                    <li><a href="profile.html#settings">Paramètres</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Ressources</h3>
+                <ul>
+                    <li><a href="cours.html">Catalogue de cours</a></li>
+                    <li><a href="schema-editor.html">Éditeur de schémas</a></li>
+                    <li><a href="chat.html">Assistant IA</a></li>
+                    <li><a href="#">Centre d'aide</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul class="contact-info">
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Rue de l'Éducation, Paris</li>
+                    <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                    <li><i class="fas fa-envelope"></i> contact@jobintech-education.fr</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2023 JobInTech Éducation. Tous droits réservés. | Projet de la collectif et le commerce</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        // Données de l'utilisateur
+        const userData = {
+            id: 1,
+            firstName: "Marie",
+            lastName: "Dubois",
+            email: "marie.dubois@email.com",
+            role: "professor",
+            roleText: "Professeur",
+            bio: "Enseignante en communication et développement personnel. Passionnée par le partage de connaissances.",
+            phone: "+33 6 12 34 56 78",
+            birthdate: "15/03/1985",
+            gender: "Féminin",
+            specialization: "Communication et développement personnel",
+            organization: "Université de Paris",
+            experience: "12 ans",
+            website: "www.mariedubois.fr",
+            country: "France",
+            city: "Paris",
+            address: "123 Rue de l'Éducation",
+            zipCode: "75015",
+            timezone: "UTC+1 (Paris)",
+            memberSince: "2023",
+            coursesCreated: 7,
+            students: 142,
+            completionRate: "92%",
+            avatar: null
+        };
+
+        // Données des cours de l'utilisateur
+        const userCourses = [{
+            id: 1,
+            title: "Les qualités et les défauts d'une personne",
+            category: "competences",
+            status: "published",
+            enrolled: true,
+            completed: true,
+            progress: 100,
+            students: 45,
+            rating: 4.8,
+            image: "images/cours/qualites-defauts.jpg"
+        }, {
+            id: 2,
+            title: "Le schéma de communication",
+            category: "communication",
+            status: "published",
+            enrolled: true,
+            completed: false,
+            progress: 65,
+            students: 32,
+            rating: 4.5,
+            image: "images/cours/schema-communication.jpg"
+        }, {
+            id: 3,
+            title: "Comment faire la gestion d'équipe",
+            category: "gestion",
+            status: "draft",
+            enrolled: false,
+            completed: false,
+            progress: 0,
+            students: 0,
+            rating: 0,
+            image: "images/cours/gestion-equipe.jpg"
+        }, {
+            id: 4,
+            title: "Les droits et les devoirs au travail",
+            category: "droit",
+            status: "published",
+            enrolled: true,
+            completed: false,
+            progress: 30,
+            students: 28,
+            rating: 4.7,
+            image: "images/cours/droits-devoirs.jpg"
+        }, {
+            id: 5,
+            title: "L'écoute active",
+            category: "communication",
+            status: "published",
+            enrolled: true,
+            completed: true,
+            progress: 100,
+            students: 37,
+            rating: 4.9,
+            image: "images/cours/ecoute-active.jpg"
+        }];
+
+        // Données d'activité récente
+        const recentActivity = [{
+            id: 1,
+            type: "comment",
+            title: "Commentaire publié",
+            description: "Vous avez commenté le cours 'Gestion d'équipe'",
+            time: "Il y a 2 heures",
+            icon: "fas fa-comment",
+            color: "#3498db"
+        }, {
+            id: 2,
+            type: "course_completed",
+            title: "Cours terminé",
+            description: "Vous avez terminé le cours 'Écoute active'",
+            time: "Il y a 1 jour",
+            icon: "fas fa-check-circle",
+            color: "#2ecc71"
+        }, {
+            id: 3,
+            type: "course_created",
+            title: "Cours créé",
+            description: "Vous avez créé le cours 'Les 5 compétences du 21ème siècle'",
+            time: "Il y a 2 jours",
+            icon: "fas fa-book",
+            color: "#9b59b6"
+        }, {
+            id: 4,
+            type: "certificate",
+            title: "Certificat obtenu",
+            description: "Vous avez obtenu le certificat 'Expert en Communication'",
+            time: "Il y a 3 jours",
+            icon: "fas fa-award",
+            color: "#f39c12"
+        }, {
+            id: 5,
+            type: "login",
+            title: "Connexion",
+            description: "Vous vous êtes connecté depuis un nouvel appareil",
+            time: "Il y a 5 jours",
+            icon: "fas fa-sign-in-alt",
+            color: "#e74c3c"
+        }];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Éléments DOM
+            const profileNavLinks = document.querySelectorAll('.profile-nav-link');
+            const profileSections = document.querySelectorAll('.profile-section');
+            const profileName = document.getElementById('profileName');
+            const profileRole = document.getElementById('profileRole');
+            const profileBio = document.getElementById('profileBio');
+            const profileAvatar = document.getElementById('profileAvatar');
+            const coursesCount = document.getElementById('coursesCount');
+            const studentsCount = document.getElementById('studentsCount');
+            const completionRate = document.getElementById('completionRate');
+            const memberSince = document.getElementById('memberSince');
+            const userCoursesContainer = document.getElementById('userCoursesContainer');
+            const courseTabs = document.querySelectorAll('.course-tab');
+            const activityTimeline = document.getElementById('activityTimeline');
+            const editProfileBtn = document.getElementById('editProfileBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const avatarModal = document.getElementById('avatarModal');
+            const changeAvatarBtn = document.getElementById('changeAvatarBtn');
+            const closeAvatarModal = document.getElementById('closeAvatarModal');
+            const cancelAvatarBtn = document.getElementById('cancelAvatarBtn');
+            const saveAvatarBtn = document.getElementById('saveAvatarBtn');
+            const avatarInput = document.getElementById('avatarInput');
+            const modalAvatarInput = document.getElementById('modalAvatarInput');
+            const avatarDropZone = document.getElementById('avatarDropZone');
+            const defaultAvatars = document.querySelectorAll('.default-avatar');
+            const removeAvatarBtn = document.getElementById('removeAvatarBtn');
+            const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+            const cancelSettingsBtn = document.getElementById('cancelSettingsBtn');
+            const changePasswordBtn = document.getElementById('changePasswordBtn');
+            const deactivateAccountBtn = document.getElementById('deactivateAccountBtn');
+            const deleteAccountBtn = document.getElementById('deleteAccountBtn');
+            const clearActivityBtn = document.getElementById('clearActivityBtn');
+
+            // Initialiser
+            function init() {
+                // Charger les données de l'utilisateur
+                loadUserData();
+
+                // Configurer la navigation
+                setupNavigation();
+
+                // Charger les cours de l'utilisateur
+                loadUserCourses();
+
+                // Charger l'activité récente
+                loadRecentActivity();
+
+                // Configurer les événements
+                setupEventListeners();
+            }
+
+            // Charger les données de l'utilisateur
+            function loadUserData() {
+                // Informations personnelles
+                profileName.textContent = `${userData.firstName} ${userData.lastName}`;
+                profileRole.textContent = userData.roleText;
+                profileBio.textContent = userData.bio;
+
+                // Statistiques
+                coursesCount.textContent = userData.coursesCreated;
+                studentsCount.textContent = userData.students;
+                completionRate.textContent = userData.completionRate;
+                memberSince.textContent = userData.memberSince;
+
+                // Avatar
+                if (userData.avatar) {
+                    profileAvatar.innerHTML = `<img src="${userData.avatar}" alt="${userData.firstName}">`;
+                }
+
+                // Informations détaillées
+                document.getElementById('infoFullName').textContent = `${userData.firstName} ${userData.lastName}`;
+                document.getElementById('infoEmail').textContent = userData.email;
+                document.getElementById('infoPhone').textContent = userData.phone;
+                document.getElementById('infoBirthdate').textContent = userData.birthdate;
+                document.getElementById('infoGender').textContent = userData.gender;
+                document.getElementById('infoRole').textContent = userData.roleText;
+                document.getElementById('infoSpecialization').textContent = userData.specialization;
+                document.getElementById('infoOrganization').textContent = userData.organization;
+                document.getElementById('infoExperience').textContent = userData.experience;
+                document.getElementById('infoWebsite').textContent = userData.website;
+                document.getElementById('infoCountry').textContent = userData.country;
+                document.getElementById('infoCity').textContent = userData.city;
+                document.getElementById('infoAddress').textContent = userData.address;
+                document.getElementById('infoZipCode').textContent = userData.zipCode;
+                document.getElementById('infoTimezone').textContent = userData.timezone;
+                document.getElementById('infoBio').textContent = userData.bio;
+
+                // Paramètres
+                document.getElementById('settingsFirstName').value = userData.firstName;
+                document.getElementById('settingsLastName').value = userData.lastName;
+                document.getElementById('settingsEmail').value = userData.email;
+                document.getElementById('settingsPhone').value = userData.phone;
+                document.getElementById('settingsBio').value = userData.bio;
+            }
+
+            // Configurer la navigation
+            function setupNavigation() {
+                profileNavLinks.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+
+                        const sectionId = this.getAttribute('data-section');
+
+                        // Retirer la classe active de tous les liens
+                        profileNavLinks.forEach(l => l.classList.remove('active'));
+                        // Ajouter la classe active au lien cliqué
+                        this.classList.add('active');
+
+                        // Masquer toutes les sections
+                        profileSections.forEach(section => {
+                            section.classList.remove('active');
+                        });
+
+                        // Afficher la section correspondante
+                        document.getElementById(sectionId).classList.add('active');
+
+                        // Faire défiler vers le haut de la section
+                        document.getElementById(sectionId).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    });
+                });
+            }
+
+            // Charger les cours de l'utilisateur
+            function loadUserCourses(filter = 'all') {
+                userCoursesContainer.innerHTML = '';
+
+                let filteredCourses = userCourses;
+
+                if (filter === 'published') {
+                    filteredCourses = userCourses.filter(course => course.status === 'published');
+                } else if (filter === 'draft') {
+                    filteredCourses = userCourses.filter(course => course.status === 'draft');
+                } else if (filter === 'archived') {
+                    filteredCourses = userCourses.filter(course => course.status === 'archived');
+                } else if (filter === 'enrolled') {
+                    filteredCourses = userCourses.filter(course => course.enrolled);
+                } else if (filter === 'completed') {
+                    filteredCourses = userCourses.filter(course => course.completed);
+                }
+
+                if (filteredCourses.length === 0) {
+                    userCoursesContainer.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
+                            <i class="fas fa-book-open" style="font-size: 4rem; color: #ddd; margin-bottom: 20px;"></i>
+                            <h3 style="color: var(--text-light); margin-bottom: 10px;">Aucun cours trouvé</h3>
+                            <p>Vous n'avez pas de cours correspondant à ce filtre.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                filteredCourses.forEach(course => {
+                    const categoryText = {
+                        'competences': 'Compétences',
+                        'communication': 'Communication',
+                        'gestion': 'Gestion',
+                        'droit': 'Droit'
+                    };
+
+                    const statusText = {
+                        'published': 'Publié',
+                        'draft': 'Brouillon',
+                        'archived': 'Archivé'
+                    };
+
+                    const statusColor = {
+                        'published': '#2ecc71',
+                        'draft': '#f39c12',
+                        'archived': '#95a5a6'
+                    };
+
+                    const courseCard = document.createElement('div');
+                    courseCard.className = 'user-course-card';
+
+                    // Image par défaut si l'image spécifique n'existe pas
+                    const imageSrc = course.image || 'images/cours/default.jpg';
+
+                    courseCard.innerHTML = `
+                        <div class="user-course-image">
+                            <img src="${imageSrc}" alt="${course.title}" onerror="this.src='images/cours/default.jpg'">
+                        </div>
+                        <div class="user-course-content">
+                            <h3 class="user-course-title">${course.title}</h3>
+                            <div class="user-course-meta">
+                                <span>${categoryText[course.category]}</span>
+                                <span style="color: ${statusColor[course.status]}; font-weight: 500;">${statusText[course.status]}</span>
+                            </div>
+                            
+                            <div class="user-course-progress">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span>Progression</span>
+                                    <span>${course.progress}%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${course.progress}%"></div>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; margin-top: 15px; font-size: 0.9rem; color: var(--text-light);">
+                                <span><i class="fas fa-users"></i> ${course.students} étudiants</span>
+                                <span><i class="fas fa-star"></i> ${course.rating}</span>
+                            </div>
+                            
+                            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                                <button class="btn btn-primary" style="flex: 1; padding: 8px 15px; font-size: 0.9rem;" onclick="viewCourse(${course.id})">
+                                    <i class="fas fa-eye"></i> Voir
+                                </button>
+                                <button class="btn btn-secondary" style="flex: 1; padding: 8px 15px; font-size: 0.9rem;" onclick="editCourse(${course.id})">
+                                    <i class="fas fa-edit"></i> Éditer
+                                </button>
+                            </div>
+                        </div>
+                    `;
+
+                    userCoursesContainer.appendChild(courseCard);
+                });
+            }
+
+            // Fonctions globales pour les cours
+            window.viewCourse = function(courseId) {
+                window.location.href = `cours-detail.html?id=${courseId}`;
+            };
+
+            window.editCourse = function(courseId) {
+                window.location.href = `cours-editor.html?id=${courseId}`;
+            };
+
+            // Charger l'activité récente
+            function loadRecentActivity() {
+                activityTimeline.innerHTML = '';
+
+                recentActivity.forEach(activity => {
+                    const activityItem = document.createElement('div');
+                    activityItem.style.display = 'flex';
+                    activityItem.style.alignItems = 'flex-start';
+                    activityItem.style.marginBottom = '25px';
+                    activityItem.style.paddingBottom = '25px';
+                    activityItem.style.borderBottom = '1px solid #f0f0f0';
+
+                    activityItem.innerHTML = `
+                        <div style="width: 50px; height: 50px; background-color: ${activity.color}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; margin-right: 15px; flex-shrink: 0;">
+                            <i class="${activity.icon}"></i>
+                        </div>
+                        <div style="flex-grow: 1;">
+                            <h4 style="margin: 0 0 5px; color: var(--primary-color);">${activity.title}</h4>
+                            <p style="margin: 0 0 5px; color: var(--text-color);">${activity.description}</p>
+                            <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">${activity.time}</p>
+                        </div>
+                    `;
+
+                    activityTimeline.appendChild(activityItem);
+                });
+            }
+
+            // Configurer les événements
+            function setupEventListeners() {
+                // Filtres des cours
+                courseTabs.forEach(tab => {
+                    tab.addEventListener('click', function() {
+                        courseTabs.forEach(t => t.classList.remove('active'));
+                        this.classList.add('active');
+
+                        const filter = this.getAttribute('data-course-filter');
+                        loadUserCourses(filter);
+                    });
+                });
+
+                // Éditer le profil
+                editProfileBtn.addEventListener('click', function() {
+                    // Afficher la section paramètres
+                    document.querySelector('[data-section="settings"]').click();
+                });
+
+                // Déconnexion
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    logout();
+                });
+
+                // Avatar modal
+                changeAvatarBtn.addEventListener('click', openAvatarModal);
+                closeAvatarModal.addEventListener('click', closeAvatarModalFunc);
+                cancelAvatarBtn.addEventListener('click', closeAvatarModalFunc);
+                avatarDropZone.addEventListener('click', () => modalAvatarInput.click());
+                avatarDropZone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    avatarDropZone.style.borderColor = 'var(--accent-color)';
+                    avatarDropZone.style.backgroundColor = 'rgba(26, 188, 156, 0.05)';
+                });
+                avatarDropZone.addEventListener('dragleave', () => {
+                    avatarDropZone.style.borderColor = '#ddd';
+                    avatarDropZone.style.backgroundColor = '';
+                });
+                avatarDropZone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    avatarDropZone.style.borderColor = '#ddd';
+                    avatarDropZone.style.backgroundColor = '';
+
+                    const files = e.dataTransfer.files;
+                    if (files.length > 0) {
+                        handleAvatarUpload(files[0]);
+                    }
+                });
+                modalAvatarInput.addEventListener('change', (e) => {
+                    if (e.target.files.length > 0) {
+                        handleAvatarUpload(e.target.files[0]);
+                    }
+                });
+
+                // Avatars par défaut
+                defaultAvatars.forEach(avatar => {
+                    avatar.addEventListener('click', function() {
+                        const avatarType = this.getAttribute('data-avatar');
+                        selectDefaultAvatar(avatarType);
+                    });
+                });
+
+                // Sauvegarder l'avatar
+                saveAvatarBtn.addEventListener('click', saveAvatar);
+
+                // Supprimer l'avatar
+                removeAvatarBtn.addEventListener('click', removeAvatar);
+
+                // Sauvegarder les paramètres
+                saveSettingsBtn.addEventListener('click', saveSettings);
+
+                // Annuler les modifications des paramètres
+                cancelSettingsBtn.addEventListener('click', cancelSettings);
+
+                // Changer le mot de passe
+                changePasswordBtn.addEventListener('click', changePassword);
+
+                // Désactiver le compte
+                deactivateAccountBtn.addEventListener('click', deactivateAccount);
+
+                // Supprimer le compte
+                deleteAccountBtn.addEventListener('click', deleteAccount);
+
+                // Effacer l'historique d'activité
+                clearActivityBtn.addEventListener('click', clearActivity);
+
+                // Fermer la modal en cliquant à l'extérieur
+                avatarModal.addEventListener('click', function(e) {
+                    if (e.target === avatarModal) {
+                        closeAvatarModalFunc();
+                    }
+                });
+            }
+
+            // Ouvrir la modal d'avatar
+            function openAvatarModal() {
+                avatarModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+
+            // Fermer la modal d'avatar
+            function closeAvatarModalFunc() {
+                avatarModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+
+            // Gérer l'upload d'avatar
+            function handleAvatarUpload(file) {
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.getElementById('avatarModalPreview').innerHTML = `
+                            <img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover;">
+                        `;
+
+                        // Stocker temporairement l'image
+                        document.getElementById('avatarModalPreview').dataset.tempImage = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+
+            // Sélectionner un avatar par défaut
+            function selectDefaultAvatar(avatarType) {
+                const icons = {
+                    '1': 'fas fa-user-graduate',
+                    '2': 'fas fa-chalkboard-teacher',
+                    '3': 'fas fa-user-tie',
+                    '4': 'fas fa-user-ninja'
+                };
+
+                const colors = {
+                    '1': '#1abc9c',
+                    '2': '#3498db',
+                    '3': '#e74c3c',
+                    '4': '#9b59b6'
+                };
+
+                document.getElementById('avatarModalPreview').innerHTML = `
+                    <i class="${icons[avatarType]}" style="font-size: 5rem; color: white; line-height: 150px;"></i>
+                `;
+                document.getElementById('avatarModalPreview').style.backgroundColor = colors[avatarType];
+
+                // Stocker temporairement l'avatar
+                document.getElementById('avatarModalPreview').dataset.avatarType = avatarType;
+                document.getElementById('avatarModalPreview').dataset.tempImage = null;
+            }
+
+            // Sauvegarder l'avatar
+            function saveAvatar() {
+                const modalPreview = document.getElementById('avatarModalPreview');
+
+                if (modalPreview.dataset.tempImage) {
+                    // Nouvelle image téléchargée
+                    userData.avatar = modalPreview.dataset.tempImage;
+                } else if (modalPreview.dataset.avatarType) {
+                    // Avatar par défaut sélectionné
+                    const avatarType = modalPreview.dataset.avatarType;
+                    const icons = {
+                        '1': 'fas fa-user-graduate',
+                        '2': 'fas fa-chalkboard-teacher',
+                        '3': 'fas fa-user-tie',
+                        '4': 'fas fa-user-ninja'
+                    };
+                    const colors = {
+                        '1': '#1abc9c',
+                        '2': '#3498db',
+                        '3': '#e74c3c',
+                        '4': '#9b59b6'
+                    };
+
+                    // Stocker l'info que c'est un avatar par défaut
+                    userData.avatar = null;
+                    userData.avatarType = avatarType;
+                    userData.avatarColor = colors[avatarType];
+                    userData.avatarIcon = icons[avatarType];
+                }
+
+                // Mettre à jour l'affichage
+                updateAvatarDisplay();
+
+                // Fermer la modal
+                closeAvatarModalFunc();
+
+                // Afficher un message de succès
+                alert('Photo de profil mise à jour avec succès !');
+            }
+
+            // Mettre à jour l'affichage de l'avatar
+            function updateAvatarDisplay() {
+                if (userData.avatar) {
+                    // Image personnalisée
+                    profileAvatar.innerHTML = `<img src="${userData.avatar}" alt="${userData.firstName}">`;
+                    document.getElementById('avatarPreview').innerHTML = `
+                        <img src="${userData.avatar}" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="avatar-change" id="changeAvatarBtn">Changer</div>
+                    `;
+                } else if (userData.avatarType) {
+                    // Avatar par défaut
+                    profileAvatar.innerHTML = `
+                        <i class="${userData.avatarIcon}" style="font-size: 4rem; color: white;"></i>
+                    `;
+                    profileAvatar.style.backgroundColor = userData.avatarColor;
+
+                    document.getElementById('avatarPreview').innerHTML = `
+                        <i class="${userData.avatarIcon}" style="font-size: 4rem; color: white; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);"></i>
+                        <div class="avatar-change" id="changeAvatarBtn">Changer</div>
+                    `;
+                    document.getElementById('avatarPreview').style.backgroundColor = userData.avatarColor;
+                } else {
+                    // Pas d'avatar
+                    profileAvatar.innerHTML = `<i class="fas fa-user"></i>`;
+                    profileAvatar.style.backgroundColor = '';
+
+                    document.getElementById('avatarPreview').innerHTML = `
+                        <i class="fas fa-user" style="font-size: 4rem; color: #ccc; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);"></i>
+                        <div class="avatar-change" id="changeAvatarBtn">Changer</div>
+                    `;
+                    document.getElementById('avatarPreview').style.backgroundColor = '';
+                }
+
+                // Re-attacher l'événement
+                document.getElementById('changeAvatarBtn').addEventListener('click', openAvatarModal);
+            }
+
+            // Supprimer l'avatar
+            function removeAvatar() {
+                if (confirm('Supprimer votre photo de profil ?')) {
+                    userData.avatar = null;
+                    userData.avatarType = null;
+                    userData.avatarColor = null;
+                    userData.avatarIcon = null;
+
+                    updateAvatarDisplay();
+                    alert('Photo de profil supprimée.');
+                }
+            }
+
+            // Sauvegarder les paramètres
+            function saveSettings() {
+                // Mettre à jour les données de l'utilisateur
+                userData.firstName = document.getElementById('settingsFirstName').value;
+                userData.lastName = document.getElementById('settingsLastName').value;
+                userData.email = document.getElementById('settingsEmail').value;
+                userData.phone = document.getElementById('settingsPhone').value;
+                userData.bio = document.getElementById('settingsBio').value;
+
+                // Mettre à jour l'affichage
+                loadUserData();
+
+                // Afficher un message de succès
+                alert('Paramètres sauvegardés avec succès !');
+            }
+
+            // Annuler les modifications des paramètres
+            function cancelSettings() {
+                if (confirm('Annuler toutes les modifications non sauvegardées ?')) {
+                    // Recharger les données originales
+                    loadUserData();
+                }
+            }
+
+            // Changer le mot de passe
+            function changePassword() {
+                const currentPassword = prompt('Entrez votre mot de passe actuel :');
+                if (currentPassword) {
+                    const newPassword = prompt('Entrez votre nouveau mot de passe :');
+                    if (newPassword) {
+                        const confirmPassword = prompt('Confirmez votre nouveau mot de passe :');
+                        if (newPassword === confirmPassword) {
+                            alert('Mot de passe changé avec succès !');
+                        } else {
+                            alert('Les mots de passe ne correspondent pas.');
+                        }
+                    }
+                }
+            }
+
+            // Désactiver le compte
+            function deactivateAccount() {
+                if (confirm('Êtes-vous sûr de vouloir désactiver votre compte ? Vous pourrez le réactiver ultérieurement.')) {
+                    // Ici, vous enverriez une requête au serveur
+                    alert('Votre compte a été désactivé. Vous allez être déconnecté.');
+                    logout();
+                }
+            }
+
+            // Supprimer le compte
+            function deleteAccount() {
+                if (confirm('ATTENTION : Cette action est irréversible. Toutes vos données seront définitivement supprimées. Êtes-vous absolument sûr ?')) {
+                    const confirmation = prompt('Pour confirmer la suppression, tapez "SUPPRIMER MON COMPTE" :');
+                    if (confirmation === 'SUPPRIMER MON COMPTE') {
+                        // Ici, vous enverriez une requête au serveur
+                        alert('Votre compte a été supprimé. Vous allez être redirigé.');
+                        logout();
+                    } else {
+                        alert('Suppression annulée.');
+                    }
+                }
+            }
+
+            // Effacer l'historique d'activité
+            function clearActivity() {
+                if (confirm('Effacer tout l\'historique d\'activité ? Cette action est irréversible.')) {
+                    // Ici, vous enverriez une requête au serveur
+                    activityTimeline.innerHTML = `
+                        <div style="text-align: center; padding: 40px 20px;">
+                            <i class="fas fa-history" style="font-size: 3rem; color: #ddd; margin-bottom: 15px;"></i>
+                            <p style="color: var(--text-light);">Aucune activité récente</p>
+                        </div>
+                    `;
+                    alert('Historique d\'activité effacé.');
+                }
+            }
+
+            // Déconnexion
+            function logout() {
+                // Ici, vous enverriez une requête au serveur
+                // Pour l'instant, on simule la déconnexion
+                localStorage.removeItem('jobintech_user');
+                sessionStorage.removeItem('jobintech_user');
+
+                // Rediriger vers la page d'accueil
+                window.location.href = 'index.html';
+            }
+
+            // Initialiser
+            init();
+        });
+    </script>
+</body>
+
+</html>

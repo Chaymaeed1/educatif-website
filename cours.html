@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours Interactifs | JobInTech Éducatif</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cours.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-comments"></i>
+                <span>JobInTech Éducatif</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="cours.html" class="active"><i class="fas fa-book"></i> Cours</a></li>
+                <li><a href="resume.html"><i class="fas fa-file-alt"></i> Résumés</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Connexion</a></li>
+                <li><a href="inscription.html"><i class="fas fa-user-plus"></i> Inscription</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- En-tête de la page Cours -->
+    <header class="cours-header">
+        <div class="container">
+            <h1>Cours Interactifs de Communication</h1>
+            <p class="subtitle">Cliquez sur un cours pour découvrir son concept avec photos et explications détaillées</p>
+            <div class="header-stats">
+                <div class="stat">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>10 Cours Disponibles</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-images"></i>
+                    <span>Contenu Visuel Rich</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Pour Professeurs & Étudiants</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section des boutons de cours -->
+    <section class="cours-buttons-section">
+        <div class="container">
+            <h2 class="section-title">Sélectionnez un Cours</h2>
+            <p class="section-intro">Cliquez sur un bouton pour afficher le contenu du cours</p>
+
+            <div class="cours-buttons-container">
+                <button class="cours-btn active" data-cours="droits">
+                    <i class="fas fa-balance-scale"></i>
+                    <span>Droits et Devoirs au Travail</span>
+                </button>
+
+                <button class="cours-btn" data-cours="communication">
+                    <i class="fas fa-comments"></i>
+                    <span>Communication et Schéma</span>
+                </button>
+
+                <button class="cours-btn" data-cours="competences">
+                    <i class="fas fa-brain"></i>
+                    <span>5 Compétences du 21e Siècle</span>
+                </button>
+
+                <button class="cours-btn" data-cours="assertivite">
+                    <i class="fas fa-user-check"></i>
+                    <span>L'Assertivité</span>
+                </button>
+
+                <button class="cours-btn" data-cours="resilience">
+                    <i class="fas fa-mountain"></i>
+                    <span>La Résilience</span>
+                </button>
+
+                <button class="cours-btn" data-cours="qualites">
+                    <i class="fas fa-user-tag"></i>
+                    <span>Qualités et Défauts</span>
+                </button>
+
+                <button class="cours-btn" data-cours="gestion-equipe">
+                    <i class="fas fa-users"></i>
+                    <span>Gestion d'Équipe</span>
+                </button>
+
+                <button class="cours-btn" data-cours="reunion">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Gérer une Réunion</span>
+                </button>
+
+                <button class="cours-btn" data-cours="ecoute">
+                    <i class="fas fa-ear-listen"></i>
+                    <span>Écoute Active</span>
+                </button>
+
+                <button class="cours-btn" data-cours="leadership">
+                    <i class="fas fa-flag"></i>
+                    <span>Leadership</span>
+                </button>
+
+                <button class="cours-btn" data-cours="conflict">
+                    <i class="fas fa-handshake"></i>
+                    <span>Résolution de Conflits</span>
+                </button>
+
+                <button class="cours-btn" data-cours="presentation">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Présentation Efficace</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section d'affichage du contenu des cours -->
+    <section class="cours-content-section">
+        <div class="container">
+            <!-- Contenu par défaut -->
+            <div id="droits" class="cours-content active">
+                <div class="content-header">
+                    <h2><i class="fas fa-balance-scale"></i> Droits et Devoirs au Travail</h2>
+                    <p class="cours-description">L'équilibre juridique et éthique dans l'environnement professionnel</p>
+                </div>
+
+                <div class="content-body">
+                    <div class="cours-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-balance-scale"></i>
+                            <span>Équilibre Droits/Devoirs</span>
+                        </div>
+                    </div>
+
+                    <div class="cours-text">
+                        <h3>Concept Clé</h3>
+                        <p>Un environnement de travail sain repose sur la reconnaissance et le respect mutuel des droits et devoirs de chaque partie, employés comme employeurs.</p>
+
+                        <div class="concept-details">
+                            <div class="detail-column">
+                                <h4><i class="fas fa-gavel"></i> Droits Fondamentaux</h4>
+                                <ul>
+                                    <li>Sécurité et santé au travail</li>
+                                    <li>Respect de la dignité et non-discrimination</li>
+                                    <li>Rémunération juste et équitable</li>
+                                    <li>Accès à la formation continue</li>
+                                    <li>Liberté d'expression et de syndicalisation</li>
+                                </ul>
+                            </div>
+
+                            <div class="detail-column">
+                                <h4><i class="fas fa-tasks"></i> Devoirs et Responsabilités</h4>
+                                <ul>
+                                    <li>Ponctualité et assiduité</li>
+                                    <li>Respect des règles et procédures internes</li>
+                                    <li>Confidentialité des informations</li>
+                                    <li>Collaboration et esprit d'équipe</li>
+                                    <li>Diligence dans l'exécution des tâches</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cours-conclusion">
+                            <h4><i class="fas fa-lightbulb"></i> Conclusion</h4>
+                            <p>L'équilibre entre ces droits et devoirs est la clé d'un environnement professionnel juste, productif et respectueux du bien-être de chacun.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenu Communication -->
+            <div id="communication" class="cours-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-comments"></i> Communication et Schéma de Communication</h2>
+                    <p class="cours-description">Comprendre le flux complet d'un message de l'émetteur au récepteur</p>
+                </div>
+
+                <div class="content-body">
+                    <div class="cours-image">
+                        <div class="image-placeholder communication-model">
+                            <div class="model-element sender">
+                                <i class="fas fa-user"></i>
+                                <span>Émetteur</span>
+                            </div>
+                            <div class="model-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="model-element message">
+                                <i class="fas fa-comment-alt"></i>
+                                <span>Message</span>
+                            </div>
+                            <div class="model-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="model-element receiver">
+                                <i class="fas fa-user-friends"></i>
+                                <span>Récepteur</span>
+                            </div>
+                            <div class="model-arrow feedback">
+                                <i class="fas fa-arrow-left"></i>
+                                <span>Feedback</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cours-text">
+                        <h3>Le Schéma de Communication</h3>
+                        <p>Le processus de communication est complexe et dynamique, impliquant plusieurs éléments essentiels qui interagissent pour que le message soit compris.</p>
+
+                        <div class="concept-details">
+                            <div class="detail-list">
+                                <h4><i class="fas fa-broadcast-tower"></i> Éléments du Schéma</h4>
+                                <ul>
+                                    <li><strong>Émetteur</strong> : Source du message, qui encode l'information à transmettre</li>
+                                    <li><strong>Message</strong> : L'information ou l'idée à communiquer, sous forme verbale ou non-verbale</li>
+                                    <li><strong>Canal</strong> : Le moyen par lequel le message est transmis (oral, écrit, visuel)</li>
+                                    <li><strong>Récepteur</strong> : La personne ou le groupe qui décode et interprète le message</li>
+                                    <li><strong>Feedback</strong> : La réaction du récepteur, permettant à l'émetteur d'ajuster son message</li>
+                                    <li><strong>Contexte</strong> : L'environnement et les circonstances influençant la communication</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cours-conclusion">
+                            <h4><i class="fas fa-exclamation-triangle"></i> Attention aux Obstacles</h4>
+                            <p>Les obstacles comme le bruit ou les malentendus peuvent perturber ce flux, d'où l'importance cruciale d'un feedback constructif pour l'ajustement du message.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenu 5 Compétences du 21e Siècle -->
+            <div id="competences" class="cours-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-brain"></i> 5 Compétences du 21e Siècle</h2>
+                    <p class="cours-description">Les compétences indispensables pour s'épanouir professionnellement et personnellement</p>
+                </div>
+
+                <div class="content-body">
+                    <div class="cours-image">
+                        <div class="image-placeholder competences-grid">
+                            <div class="competence-item">
+                                <i class="fas fa-search"></i>
+                                <span>Pensée Critique</span>
+                            </div>
+                            <div class="competence-item">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Créativité</span>
+                            </div>
+                            <div class="competence-item">
+                                <i class="fas fa-comments"></i>
+                                <span>Communication</span>
+                            </div>
+                            <div class="competence-item">
+                                <i class="fas fa-users"></i>
+                                <span>Collaboration</span>
+                            </div>
+                            <div class="competence-item">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>Flexibilité Cognitive</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cours-text">
+                        <h3>Les Compétences Indispensables</h3>
+                        <p>Face aux défis et opportunités du monde moderne, ces compétences sont devenues essentielles pour réussir dans le paysage professionnel actuel.</p>
+
+                        <div class="concept-details">
+                            <div class="detail-list">
+                                <h4><i class="fas fa-list-ol"></i> Les 5 Compétences Clés</h4>
+                                <ul>
+                                    <li><strong>Pensée Critique</strong> : Analyser les informations, évaluer les arguments et résoudre des problèmes complexes avec logique.</li>
+                                    <li><strong>Créativité</strong> : Innover, imaginer des solutions originales et sortir des sentiers battus pour créer de la valeur.</li>
+                                    <li><strong>Communication</strong> : Exprimer ses idées clairement et écouter activement les perspectives diverses.</li>
+                                    <li><strong>Collaboration</strong> : Travailler efficacement en équipe, valoriser la diversité et atteindre des objectifs collectifs.</li>
+                                    <li><strong>Flexibilité Cognitive</strong> : S'adapter rapidement aux changements, apprendre continuellement et désapprendre si nécessaire.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cours-conclusion">
+                            <h4><i class="fas fa-briefcase"></i> Application Professionnelle</h4>
+                            <p>Ces compétences ne sont pas de simples "soft skills", mais des piliers pour naviguer avec succès dans un paysage professionnel en constante évolution.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenu Assertivité -->
+            <div id="assertivite" class="cours-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-user-check"></i> L'Assertivité</h2>
+                    <p class="cours-description">Exprimer clairement et respectueusement ses opinions, sentiments et droits</p>
+                </div>
+
+                <div class="content-body">
+                    <div class="cours-image">
+                        <div class="image-placeholder assertivite-model">
+                            <div class="assertivite-scale">
+                                <div class="scale-point passive">
+                                    <i class="fas fa-user-minus"></i>
+                                    <span>Passivité</span>
+                                </div>
+                                <div class="scale-line">
+                                    <div class="scale-pointer"></div>
+                                </div>
+                                <div class="scale-point assertif">
+                                    <i class="fas fa-user-check"></i>
+                                    <span>Assertivité</span>
+                                </div>
+                                <div class="scale-line">
+                                    <div class="scale-pointer"></div>
+                                </div>
+                                <div class="scale-point agressif">
+                                    <i class="fas fa-user-times"></i>
+                                    <span>Agressivité</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cours-text">
+                        <h3>Être Assertif</h3>
+                        <p>L'assertivité est la capacité à exprimer ses opinions, besoins et sentiments avec confiance et respect, tant envers les autres qu'envers soi-même.</p>
+
+                        <div class="concept-details">
+                            <div class="detail-list">
+                                <h4><i class="fas fa-check-circle"></i> Caractéristiques de l'Assertivité</h4>
+                                <ul>
+                                    <li>Elle permet de dire ce que l'on pense sans agressivité</li>
+                                    <li>Elle aide à ne pas se taire par peur ou par culpabilité</li>
+                                    <li>Une personne assertive respecte ses droits et ceux des autres</li>
+                                    <li>L'assertivité évite les conflits inutiles</li>
+                                    <li>Elle améliore la communication et les relations</li>
+                                    <li>Elle renforce la confiance en soi</li>
+                                    <li>Dire « non » fait partie de l'assertivité</li>
+                                    <li>L'assertivité s'apprend avec la pratique quotidienne</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cours-conclusion">
+                            <h4><i class="fas fa-handshake"></i> Impact Relationnel</h4>
+                            <p>Une communication assertive crée des relations professionnelles plus saines, basées sur le respect mutuel et la clarté des attentes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenu Résilience -->
+            <div id="resilience" class="cours-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-mountain"></i> La Résilience</h2>
+                    <p class="cours-description">La capacité à surmonter les difficultés et à retrouver son équilibre</p>
+                </div>
+
+                <div class="content-body">
+                    <div class="cours-image">
+                        <div class="image-placeholder resilience-model">
+                            <div class="resilience-path">
+                                <div class="path-point crise">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Crise</span>
+                                </div>
+                                <div class="path-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                                <div class="path-point adaptation">
+                                    <i class="fas fa-cogs"></i>
+                                    <span>Adaptation</span>
+                                </div>
+                                <div class="path-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                                <div class="path-point croissance">
+                                    <i class="fas fa-seedling"></i>
+                                    <span>Croissance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cours-text">
+                        <h3>Définition de la Résilience</h3>
+                        <p>« La résilience est la capacité d'une personne à surmonter les difficultés et les crises, à s'y adapter et à retrouver son équilibre après un échec ou un traumatisme. »</p>
+
+                        <div class="concept-details">
+                            <div class="detail-list">
+                                <h4><i class="fas fa-list-ol"></i> Caractéristiques de la Résilience</h4>
+                                <ul>
+                                    <li>La résilience est la capacité à faire face aux difficultés</li>
+                                    <li>Elle aide à surmonter les crises et les traumatismes</li>
+                                    <li>Une personne résiliente ne se laisse pas abattre facilement</li>
+                                    <li>Elle garde espoir, même dans les moments difficiles</li>
+                                    <li>Elle implique de s'adapter aux changements et aux obstacles</li>
+                                    <li>Elle permet de retrouver son équilibre après un choc ou une épreuve</li>
+                                    <li>La résilience renforce la confiance en soi et le courage</li>
+                                    <li>C'est une compétence qui se développe avec le temps et l'expérience</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cours-conclusion">
+                            <h4><i class="fas fa-rocket"></i> Développement Personnel</h4>
+                            <p>La résilience n'est pas une caractéristique innée mais une compétence qui se développe à travers les expériences et les défis de la vie professionnelle.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenu Qualités et Défauts -->
+            <div id="qualites" class="cours-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-user-tag"></i> Qualités et Défauts d'une Personne</h2>
+                    <p class="cours-description">Identifier ses atouts et points d'amélioration pour mieux communiquer</p>
+                </div>
+
+                <div class="content-body">
+                    <div class="cours-image">
+                        <div class="image-placeholder qualites-model">
+                            <div class="qualites-column">
+                                <h4>Qualités</h4>
+                                <div class="qualite-item positive">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Honnêteté</span>
+                                </div>
+                                <div class="qualite-item positive">
+                                    <i class="fas fa-heart"></i>
+                                    <span>Empathie</span>
+                                </div>
+                                <div class="qualite-item positive">
+                                    <i class="fas fa-tasks"></i>
+                                    <span>Rigueur</span>
+                                </div>
+                                <div class="qualite-item positive">
+                                    <i class="fas fa-palette"></i>
+                                    <span>Créativité</span>
+                                </div>
+                                <div class="qualite-item positive">
+                                    <i class="fas fa-ear-listen"></i>
+                                    <span>Écoute</span>
+                                </div>
+                            </div>
+                            <div class="qualites-column">
+                                <h4>Défauts</h4>
+                                <div class="qualite-item negative">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Impatience</span>
+                                </div>
+                                <div class="qualite-item negative">
+                                    <i class="fas fa-crown"></i>
+                                    <span>Arrogance</span>
+                                </div>
+                                <div class="qualite-item negative">
+                                    <i class="fas fa-hourglass-half"></i>
+                                    <span>Procrastination</span>
+                                </div>
+                                <div class="qualite-item negative">
+                                    <i class="fas fa-volume-mute"></i>
+                                    <span>Manque d'écoute</span>
+                                </div>
+                                <div class="qualite-item negative">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Rigidité</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cours-text">
+                        <h3>Auto-évaluation Personnelle</h3>
+                        <p>Nos qualités et défauts définissent qui nous sommes et impactent profondément nos interactions. Les comprendre est la première étape vers l'amélioration.</p>
+
+                        <div class="concept-details">
+                            <div class="detail-column">
+                                <h4><i class="fas fa-star"></i> Qualités Clés en Milieu Professionnel</h4>
+                                <ul>
+                                    <li>Honnêteté et intégrité</li>
+                                    <li>Empathie et bienveillance</li>
+                                    <li>Rigueur et professionnalisme</li>
+                                    <li>Créativité et innovation</li>
+                                    <li>Écoute active et ouverture</li>
+                                </ul>
+                            </div>
+
+                            <div class="detail-column">
+                                <h4><i class="fas fa-exclamation-triangle"></i> Défauts Fréquents à Surveiller</h4>
+                                <ul>
+                                    <li>Impatience et réactivité</li>
+                                    <li>Arrogance ou manque d'humilité</li>
+                                    <li>Procrastination et manque de suivi</li>
+                                    <li>Manque d'écoute et d'attention</li>
+                                    <li>Rigidité et résistance au changement</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cours-conclusion">
+                            <h4><i class="fas fa-chart-line"></i> Développement Personnel</h4>
+                            <p>Le développement personnel passe par l'acceptation de ses faiblesses et le renforcement de ses atouts. Cela améliore directement la communication et le travail d'équipe.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenu Gestion d'Équipe -->
+            <div id="gestion-equipe" class="cours-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-users"></i> Gestion d'Équipe</h2>
+                    <p class="cours-description">L'art de diriger et transformer un groupe en une unité performante</p>
+                </div>
+
+                <div class="content-body">
+                    <div class="cours-image">
+                        <div class="image-placeholder equipe-model">
+                            <div class="equipe-circle">
+                                <div class="equipe-role">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>Leader</span>
+                                </div>
+                                <div class="equipe-role">
+                                    <i class="fas fa-tasks"></i>
+                                    <span>Organisateur</span>
+                                </div>
+                                <div class="equipe-role">
+                                    <i class="fas fa-search"></i>
+                                    <span>Contrôleur</span>
+                                </div>
+                                <div class="equipe-role">
+                                    <i class="fas fa-hands-helping"></i>
+                                    <span>Soutien</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cours-text">
+                        <h3>L'Art de Diriger</h3>
+                        <p>Une gestion d'équipe efficace est essentielle pour transformer un groupe d'individus en une unité performante et cohésive, atteignant des objectifs communs.</p>
+
+                        <div class="concept-details">
+                            <div class="detail-list">
+                                <h4><i class="fas fa-user-tie"></i> Rôles du Manager</h4>
+                                <ul>
+                                    <li>Leader inspirant et motivateur</li>
+                                    <li>Médiateur en cas de conflits</li>
+                                    <li>Organisateur stratégique</li>
+                                    <li>Communicateur transparent</li>
+                                    <li>Déléguant intelligent</li>
+                                </ul>
+                            </div>
+
+                            <div class="detail-list">
+                                <h4><i class="fas fa-project-diagram"></i> Étapes de Développement d'une Équipe</h4>
+                                <ul>
+                                    <li><strong>Formation (Forming)</strong> : Constitution de l'équipe, premiers contacts</li>
+                                    <li><strong>Confrontation (Storming)</strong> : Émergence des conflits et différences</li>
+                                    <li><strong>Normalisation (Norming)</strong> : Établissement des règles et cohésion</li>
+                                    <li><strong>Performance (Performing)</strong> : L'équipe fonctionne de manière optimale</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cours-conclusion">
+                            <h4><i class="fas fa-chart-bar"></i> Impact de la Bonne Gestion</h4>
+                            <p>Une gestion d'équipe efficace favorise la cohésion, augmente la motivation et optimise la productivité de l'équipe.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenu Gérer une Réunion -->
+            <div id="reunion" class="cours-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-clipboard-list"></i> Gérer une Réunion Efficace</h2>
+                    <p class="cours-description">Techniques pour organiser, animer et suivre des réunions productives</p>
+                </div>
+
+                <div class="content-body">
+                    <div class="cours-image">
+                        <div class="image-placeholder reunion-model">
+                            <div class="reunion-timeline">
+                                <div class="timeline-step">
+                                    <div class="step-icon">
+                                        <i class="fas fa-calendar-alt"></i>
+                                    </div>
+                                    <div class="step-text">
+                                        <h4>AVANT</h4>
+                                        <p>Préparation</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                                <div class="timeline-step">
+                                    <div class="step-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="step-text">
+                                        <h4>PENDANT</h4>
+                                        <p>Animation</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                                <div class="timeline-step">
+                                    <div class="step-icon">
+                                        <i class="fas fa-tasks"></i>
+                                    </div>
+                                    <div class="step-text">
+                                        <h4>APRÈS</h4>
+                                        <p>Suivi</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cours-text">
+                        <h3>Une Réunion Efficace</h3>
+                        <p>« Une réunion efficace se prépare, s'anime et se suit. C'est un outil de communication stratégique, pas une routine. »</p>
+
+                        <div class="concept-details">
+                            <div class="detail-column">
+                                <h4><i class="fas fa-calendar-check"></i> AVANT la Réunion</h4>
+                                <ul>
+                                    <li>Ordre du jour envoyé 24h à l'avance</li>
+                                    <li>Objectifs clairs et durée limitée (max 45 min)</li>
+                                    <li>Rôles attribués : animateur, secrétaire, gardien du temps</li>
+                                </ul>
+                            </div>
+
+                            <div class="detail-column">
+                                <h4><i class="fas fa-clock"></i> PENDANT la Réunion</h4>
+                                <ul>
+                                    <li>Début et fin à l'heure</li>
+                                    <li>Tour de parole structuré</li>
+                                    <li>Décisions notées avec responsable et délai</li>
+                                    <li>Pas de hors-sujet → recentrage par l'animateur</li>
+                                </ul>
+                            </div>
+
+                            <div class="detail-column">
+                                <h4><i class="fas fa-check-double"></i> APRÈS la Réunion</h4>
+                                <ul>
+                                    <li>Compte-rendu envoyé sous 24h</li>
+                                    <li>Actions suivies sur Trello/Drive</li>
+                                    <li>Feedback rapide sur l'efficacité de la réunion</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cours-conclusion">
+                            <h4><i class="fas fa-bullseye"></i> Objectif Final</h4>
+                            <p>Une réunion efficace doit aboutir à des décisions claires, des actions définies et un gain de temps pour tous les participants.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenu Écoute Active -->
+            <div id="ecoute" class="cours-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-ear-listen"></i> Écoute Active</h2>
+                    <p class="cours-description">Le pouvoir de comprendre au-delà des mots prononcés</p>
+                </div>
+
+                <div class="content-body">
+                    <div class="cours-image">
+                        <div class="image-placeholder ecoute-model">
+                            <div class="ecoute-circle">
+                                <div class="ecoute-element">
+                                    <i class="fas fa-eye"></i>
+                                    <span>Contact Visuel</span>
+                                </div>
+                                <div class="ecoute-element">
+                                    <i class="fas fa-volume-mute"></i>
+                                    <span>Silence</span>
+                                </div>
+                                <div class="ecoute-element">
+                                    <i class="fas fa-question"></i>
+                                    <span>Questions</span>
+                                </div>
+                                <div class="ecoute-element">
+                                    <i class="fas fa-redo"></i>
+                                    <span>Reformulation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cours-text">
+                        <h3>Écouter pour Comprendre</h3>
+                        <p>L'écoute active est une compétence fondamentale qui va au-delà de l'audition, impliquant une compréhension profonde et une véritable connexion avec l'interlocuteur.</p>
+
+                        <div class="concept-details">
+                            <div class="detail-list">
+                                <h4><i class="fas fa-list-ol"></i> Techniques d'Écoute Active</h4>
+                                <ul>
+                                    <li>Maintenir un contact visuel approprié</li>
+                                    <li>Utiliser le silence comme outil de compréhension</li>
+                                    <li>Poser des questions ouvertes pour approfondir</li>
+                                    <li>Reformuler pour valider la compréhension</li>
+                                    <li>Observer le langage non verbal</li>
+                                    <li>Éviter les interruptions</li>
+                                    <li>Faire preuve d'empathie et de bienveillance</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cours-conclusion">
+                            <h4><i class="fas fa-handshake"></i> Bénéfices de l'Écoute Active</h4>
+                            <p>L'écoute active construit la confiance, réduit les malentendus, désamorce les conflits et renforce la collaboration. Elle est indispensable en management, négociation, service client et toutes relations interpersonnelles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenu Leadership -->
+            <div id="leadership" class="cours-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-flag"></i> Leadership</h2>
+                    <p class="cours-description">L'art d'inspirer, de motiver et de guider une équipe vers un objectif commun</p>
+                </div>
+
+                <div class="content-body">
+                    <div class="cours-image">
+                        <div class="image-placeholder leadership-model">
+                            <div class="leadership-pyramid">
+                                <div class="pyramid-level vision">
+                                    <i class="fas fa-eye"></i>
+                                    <span>Vision</span>
+                                </div>
+                                <div class="pyramid-level motivation">
+                                    <i class="fas fa-fire"></i>
+                                    <span>Motivation</span>
+                                </div>
+                                <div class="pyramid-level delegation">
+                                    <i class="fas fa-tasks"></i>
+                                    <span>Délégation</span>
+                                </div>
+                                <div class="pyramid-level development">
+                                    <i class="fas fa-users"></i>
+                                    <span>Développement</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cours-text">
+                        <h3>Les Dimensions du Leadership</h3>
+                        <p>Le leadership efficace combine vision stratégique, capacité à motiver et à développer les talents de l'équipe.</p>
+
+                        <div class="concept-details">
+                            <div class="detail-list">
+                                <h4><i class="fas fa-list-ol"></i> Caractéristiques d'un Leader Efficace</h4>
+                                <ul>
+                                    <li><strong>Vision claire</strong> : Définir et communiquer une direction</li>
+                                    <li><strong>Intégrité</strong> : Agir avec honnêteté et cohérence</li>
+                                    <li><strong>Empathie</strong> : Comprendre les besoins et préoccupations de l'équipe</li>
+                                    <li><strong>Décision</strong> : Prendre des décisions fermes et opportunes</li>
+                                    <li><strong>Responsabilité</strong> : Assumer ses choix et leurs conséquences</li>
+                                    <li><strong>Communication</strong> : Transmettre clairement attentes et feedback</li>
+                                    <li><strong>Développement</strong> : Favoriser la croissance des membres de l'équipe</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cours-conclusion">
+                            <h4><i class="fas fa-rocket"></i> Leadership Transformational</h4>
+                            <p>Le leadership transformationnel ne se contente pas de diriger, il inspire, motive et transforme les individus et l'organisation pour atteindre des résultats exceptionnels.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenu Résolution de Conflits -->
+            <div id="conflict" class="cours-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-handshake"></i> Résolution de Conflits</h2>
+                    <p class="cours-description">Transformer les désaccords en opportunités de croissance et d'innovation</p>
+                </div>
+
+                <div class="content-body">
+                    <div class="cours-image">
+                        <div class="image-placeholder conflict-model">
+                            <div class="conflict-process">
+                                <div class="process-step">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Identification</span>
+                                </div>
+                                <div class="process-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                                <div class="process-step">
+                                    <i class="fas fa-comments"></i>
+                                    <span>Dialogue</span>
+                                </div>
+                                <div class="process-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                                <div class="process-step">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Solutions</span>
+                                </div>
+                                <div class="process-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                                <div class="process-step">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Résolution</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cours-text">
+                        <h3>Approche Constructive des Conflits</h3>
+                        <p>Les conflits sont inévitables dans tout groupe humain, mais leur gestion peut transformer une situation problématique en opportunité d'amélioration.</p>
+
+                        <div class="concept-details">
+                            <div class="detail-list">
+                                <h4><i class="fas fa-list-ol"></i> Étapes de Résolution de Conflits</h4>
+                                <ul>
+                                    <li><strong>Identification précoce</strong> : Reconnaître les signes avant-coureurs</li>
+                                    <li><strong>Écoute active</strong> : Comprendre toutes les perspectives</li>
+                                    <li><strong>Dépersonnalisation</strong> : Se concentrer sur le problème, pas sur les personnes</li>
+                                    <li><strong>Recherche de solutions</strong> : Explorer des options gagnant-gagnant</li>
+                                    <li><strong>Négociation</strong> : Trouver un terrain d'entente acceptable</li>
+                                    <li><strong>Accord formalisé</strong> : Clarifier les attentes et engagements</li>
+                                    <li><strong>Suivi</strong> : Vérifier la mise en œuvre et les résultats</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cours-conclusion">
+                            <h4><i class="fas fa-seedling"></i> Conflits Constructifs</h4>
+                            <p>Bien gérés, les conflits peuvent stimuler la créativité, améliorer la prise de décision et renforcer la cohésion d'équipe en favorisant une compréhension mutuelle plus profonde.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenu Présentation Efficace -->
+            <div id="presentation" class="cours-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-chart-line"></i> Présentation Efficace</h2>
+                    <p class="cours-description">Captiver son auditoire et transmettre un message mémorable</p>
+                </div>
+
+                <div class="content-body">
+                    <div class="cours-image">
+                        <div class="image-placeholder presentation-model">
+                            <div class="presentation-elements">
+                                <div class="presentation-element">
+                                    <i class="fas fa-sliders-h"></i>
+                                    <span>Structure</span>
+                                </div>
+                                <div class="presentation-element">
+                                    <i class="fas fa-eye"></i>
+                                    <span>Visuel</span>
+                                </div>
+                                <div class="presentation-element">
+                                    <i class="fas fa-microphone"></i>
+                                    <span>Voix</span>
+                                </div>
+                                <div class="presentation-element">
+                                    <i class="fas fa-users"></i>
+                                    <span>Audience</span>
+                                </div>
+                                <div class="presentation-element">
+                                    <i class="fas fa-history"></i>
+                                    <span>Répétition</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cours-text">
+                        <h3>Les Clés d'une Présentation Réussie</h3>
+                        <p>Une présentation efficace combine contenu pertinent, design impactant et prestation engageante pour transmettre un message mémorable.</p>
+
+                        <div class="concept-details">
+                            <div class="detail-list">
+                                <h4><i class="fas fa-list-ol"></i> Principes d'une Présentation Efficace</h4>
+                                <ul>
+                                    <li><strong>Connaître son auditoire</strong> : Adapter le contenu aux besoins et intérêts</li>
+                                    <li><strong>Structure claire</strong> : Introduction, développement, conclusion</li>
+                                    <li><strong>Message principal</strong> : Un seul message clé mémorable</li>
+                                    <li><strong>Design visuel</strong> : Slides épurés, visuels pertinents</li>
+                                    <li><strong>Pratique</strong> : Répéter pour maîtriser contenu et timing</li>
+                                    <li><strong>Interaction</strong> : Engager l'audience par des questions</li>
+                                    <li><strong>Langage corporel</strong> : Posture, gestes et contact visuel</li>
+                                    <li><strong>Gestion du temps</strong> : Respecter la durée allouée</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cours-conclusion">
+                            <h4><i class="fas fa-bullseye"></i> Objectif de la Présentation</h4>
+                            <p>Une présentation réussie ne se mesure pas seulement par la quantité d'informations transmises, mais par l'impact qu'elle a sur l'audience et les actions qu'elle inspire.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section d'inscription -->
+    <section class="inscription-call">
+        <div class="container">
+            <div class="inscription-box">
+                <h2>Accédez à tous les cours complets</h2>
+                <p>Inscrivez-vous pour accéder à l'intégralité des modules, aux exercices pratiques, aux quiz d'évaluation et au suivi de votre progression.</p>
+                <div class="inscription-buttons">
+                    <a href="inscription.html" class="btn-primary">S'inscrire maintenant</a>
+                    <a href="login.html" class="btn-secondary">J'ai déjà un compte</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-comments"></i>
+                    <span>JobInTech Éducatif</span>
+                </div>
+                <p>Plateforme d'apprentissage des modèles de communication dans le contexte informatique et éducatif.</p>
+                <div class="footer-links">
+                    <a href="index.html">Accueil</a>
+                    <a href="cours.html">Cours</a>
+                    <a href="resume.html">Résumés</a>
+                    <a href="login.html">Connexion</a>
+                    <a href="inscription.html">Inscription</a>
+                </div>
+                <p class="copyright">© 2025 JobInTech Éducatif. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/cours.js"></script>
+</body>
+
+</html>

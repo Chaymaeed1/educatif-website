@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résumés - JobInTech Éducation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1><i class="fas fa-graduation-cap"></i> JobInTech Éducatif</h1>
+                <p>Formation des enseignants</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="cours.html"><i class="fas fa-book-open"></i> Cours</a></li>
+                <li><a href="resume.html" class="active"><i class="fas fa-file-alt"></i> Résumés</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Connexion</a></li>
+                <li><a href="inscription.html"><i class="fas fa-user-plus"></i> Inscription</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- En-tête de page -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Résumés des cours</h1>
+            <p>Synthèses et fiches de révision des modules de formation</p>
+        </div>
+    </header>
+
+    <!-- Contenu des résumés -->
+    <section class="section">
+        <div class="container">
+            <div class="resume-container">
+                <!-- Le contenu sera chargé dynamiquement par JavaScript -->
+            </div>
+
+            <!-- PLACEHOLDER: Autres résumés disponibles -->
+            <div style="margin-top: 4rem;">
+                <h2 class="section-title">Autres résumés disponibles</h2>
+                <div class="cours-grid" style="margin-top: 2rem;">
+                    <div class="cours-card">
+                        <h3>Fiche: Les 6 fonctions de Jakobson</h3>
+                        <div class="cours-content">
+                            <p>Synthèse visuelle du modèle de Jakobson avec exemples concrets en contexte éducatif.</p>
+
+                            <!-- PLACEHOLDER: Mini-schéma -->
+                            <div style="background-color: var(--background-light); padding: 1rem; border-radius: var(--border-radius); margin-top: 1rem;">
+                                <p><strong>Schéma simplifié:</strong></p>
+                                <pre style="background-color: white; padding: 0.5rem; font-size: 0.8rem;">
+Émetteur → Fonction émotive
+Message → Fonction poétique
+Récepteur → Fonction conative
+Contexte → Fonction référentielle
+Contact → Fonction phatique
+Code → Fonction métalinguistique
+                                </pre>
+                            </div>
+
+                            <div class="text-center" style="margin-top: 1.5rem;">
+                                <a href="#" class="btn btn-secondary">Télécharger la fiche</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cours-card">
+                        <h3>Fiche: Communication non verbale en classe</h3>
+                        <div class="cours-content">
+                            <p>Guide pratique sur les éléments de communication non verbale à maîtriser en situation d'enseignement.</p>
+
+                            <!-- PLACEHOLDER: Liste des éléments -->
+                            <ul style="margin-top: 1rem;">
+                                <li>Gestes et postures</li>
+                                <li>Expressions faciales</li>
+                                <li>Regard et contact visuel</li>
+                                <li>Proxémie (distance physique)</li>
+                                <li>Apparence vestimentaire</li>
+                            </ul>
+
+                            <div class="text-center" style="margin-top: 1.5rem;">
+                                <a href="#" class="btn btn-secondary">Télécharger la fiche</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cours-card">
+                        <h3>Fiche: Modèles de communication numérique</h3>
+                        <div class="cours-content">
+                            <p>Adaptation des modèles classiques aux contextes numériques d'enseignement (classe virtuelle, plateforme LMS).</p>
+
+                            <!-- PLACEHOLDER: Exemple de syntaxe -->
+                            <div style="background-color: var(--background-light); padding: 1rem; border-radius: var(--border-radius); margin-top: 1rem;">
+                                <p><strong>Exemple de modèle adapté:</strong></p>
+                                <pre style="background-color: white; padding: 0.5rem; font-size: 0.8rem;">
+Enseignant → Plateforme LMS → Contenu → Interface → Apprenant
+    ↓                                           ↑
+Feedback ← Canal asynchrone ← Questions ← Interaction
+                                </pre>
+                            </div>
+
+                            <div class="text-center" style="margin-top: 1.5rem;">
+                                <a href="#" class="btn btn-secondary">Télécharger la fiche</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-robot"></i> Assistant Éducatif</h3>
+            <button class="chatbot-close" id="chatbotClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <p>Besoin d'aide pour comprendre un résumé ? Je peux vous expliquer les concepts clés.</p>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Posez votre question ici...">
+            <button id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JobInTech Éducatif</h3>
+                    <p>Formation continue des enseignants en modèles de communication.</p>
+                    <p><i class="fas fa-envelope"></i> contact@jobintech-education.fr</p>
+                    <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="cours.html">Cours en ligne</a></li>
+                        <li><a href="resume.html">Résumés</a></li>
+                        <li><a href="login.html">Espace enseignants</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Ressources</h3>
+                    <ul>
+                        <li><a href="#">Bibliographie</a></li>
+                        <li><a href="#">Glossaire</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Support technique</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 JobInTech Éducation. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+        // Charger les résumés pour cette page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadResumes();
+        });
+    </script>
+</body>
+
+</html>

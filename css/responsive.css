@@ -1,0 +1,419 @@
+/* Responsive Design - JobInTech Éducation */
+
+
+/* Tablettes */
+
+@media (max-width: 992px) {
+    .presentation-grid,
+    .courses-grid,
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .editor-main {
+        grid-template-columns: 1fr;
+    }
+    .editor-sidebar {
+        order: 2;
+    }
+    .editor-content {
+        order: 1;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .course-meta {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Tablettes en mode portrait et grands téléphones */
+
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: white;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        padding: 20px 0;
+        z-index: 999;
+    }
+    .nav-menu.active {
+        left: 0;
+    }
+    .nav-menu li {
+        margin: 15px 0;
+    }
+    .hamburger {
+        display: flex;
+    }
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+    .presentation-grid,
+    .courses-grid,
+    .footer-container,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-content h1 {
+        font-size: 2.4rem;
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+    .editor-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .editor-actions {
+        justify-content: center;
+    }
+    .course-title-input {
+        min-width: 100%;
+        text-align: center;
+    }
+    .toolbar-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+    .media-preview {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+    .publish-actions {
+        flex-direction: column;
+    }
+    .publish-actions .btn {
+        width: 100%;
+    }
+    .chatbot-container {
+        grid-template-columns: 1fr;
+    }
+    .chat-sidebar {
+        order: 2;
+    }
+    .chat-main {
+        order: 1;
+        height: 500px;
+    }
+    .profile-header-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .profile-stats {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    .user-courses-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Téléphones */
+
+@media (max-width: 576px) {
+    .container {
+        padding: 0 15px;
+    }
+    section {
+        padding: 40px 0;
+    }
+    .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 40px;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+    h2 {
+        font-size: 1.6rem;
+    }
+    h3 {
+        font-size: 1.3rem;
+    }
+    .btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+    .card {
+        padding: 20px;
+    }
+    .editor-area {
+        padding: 15px;
+        font-size: 0.95rem;
+    }
+    .editor-toolbar {
+        padding: 10px;
+        gap: 5px;
+    }
+    .toolbar-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+    }
+    .section-item {
+        padding: 12px;
+    }
+    .upload-area {
+        padding: 30px 15px;
+    }
+    .upload-area i {
+        font-size: 2.5rem;
+    }
+    .message {
+        max-width: 90%;
+    }
+    .message-avatar {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+    .message-content {
+        padding: 12px 15px;
+    }
+    .chat-input {
+        padding: 12px 40px 12px 15px;
+    }
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+        font-size: 3rem;
+    }
+    .profile-info h1 {
+        font-size: 1.8rem;
+    }
+    .profile-nav-container {
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+    .profile-nav-link {
+        white-space: nowrap;
+        padding: 15px;
+    }
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+    .auth-form-container {
+        padding: 25px 20px;
+    }
+    .auth-tabs {
+        flex-direction: column;
+    }
+    .auth-tab {
+        padding: 12px;
+        text-align: center;
+    }
+    .social-login {
+        grid-template-columns: 1fr;
+    }
+    .register-steps::before {
+        left: 10%;
+        right: 10%;
+    }
+    .step {
+        margin: 0 10px;
+    }
+    .role-options {
+        grid-template-columns: 1fr;
+    }
+    .courses-filters {
+        padding: 15px 0;
+    }
+    .filters-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-box input {
+        width: 100%;
+    }
+    .filter-select {
+        width: 100%;
+    }
+    .course-actions {
+        flex-direction: column;
+    }
+}
+
+
+/* Très petits téléphones */
+
+@media (max-width: 380px) {
+    .logo {
+        font-size: 1.5rem;
+    }
+    .logo-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+    .editor-actions {
+        flex-direction: column;
+    }
+    .editor-actions .btn {
+        width: 100%;
+    }
+    .media-preview {
+        grid-template-columns: 1fr;
+    }
+    .profile-stats {
+        flex-direction: column;
+        align-items: center;
+    }
+    .stat-item {
+        margin-bottom: 15px;
+    }
+}
+
+
+/* Orientation paysage sur mobile */
+
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero {
+        padding: 100px 0 60px;
+    }
+    .editor-container {
+        min-height: auto;
+    }
+    .editor-area {
+        min-height: 300px;
+    }
+    .chat-main {
+        height: 400px;
+    }
+    .message {
+        margin-bottom: 15px;
+    }
+}
+
+
+/* Impression */
+
+@media print {
+    .navbar,
+    .editor-toolbar,
+    .editor-sidebar,
+    .publish-section,
+    .chat-input-container,
+    .footer,
+    .btn,
+    .no-print {
+        display: none !important;
+    }
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+        color: #000;
+        background: #fff;
+    }
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+    section {
+        padding: 20px 0;
+        page-break-inside: avoid;
+    }
+    .card,
+    .course-card,
+    .editor-content {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        page-break-inside: avoid;
+    }
+    a {
+        color: #000;
+        text-decoration: underline;
+    }
+    .editor-area {
+        border: none;
+        padding: 0;
+    }
+    h1,
+    h2,
+    h3 {
+        page-break-after: avoid;
+    }
+    img {
+        max-width: 100% !important;
+        page-break-inside: avoid;
+    }
+    table {
+        page-break-inside: avoid;
+    }
+}
+
+
+/* Hautes résolutions (Retina) */
+
+@media (-webkit-min-device-pixel-ratio: 2),
+(min-resolution: 192dpi) {
+    .logo-icon,
+    .toolbar-btn,
+    .media-action-btn,
+    .social-links a {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    img {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+
+/* Mode sombre (si activé par l'utilisateur) */
+
+@media (prefers-color-scheme: dark) {
+     :root {
+        --primary-color: #ecf0f1;
+        --text-color: #ecf0f1;
+        --text-light: #bdc3c7;
+        --bg-primary: #2c3e50;
+        --bg-secondary: #34495e;
+        --light-color: #34495e;
+    }
+    body {
+        background-color: var(--bg-secondary);
+        color: var(--text-color);
+    }
+    .card,
+    .editor-sidebar,
+    .editor-content,
+    .editor-header,
+    .form-section,
+    .chat-main,
+    .profile-section,
+    .auth-form-container {
+        background-color: var(--bg-primary);
+        color: var(--text-color);
+    }
+    .form-control,
+    .editor-area,
+    .chat-input {
+        background-color: var(--bg-secondary);
+        color: var(--text-color);
+        border-color: #4a6572;
+    }
+    .editor-toolbar {
+        background-color: #1a252f;
+    }
+}

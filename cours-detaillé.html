@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours - JobInTech Éducation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .course-detail-container {
+            margin-top: 70px;
+            padding: 40px 0;
+            background-color: var(--bg-secondary);
+        }
+        
+        .course-header {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+        
+        .course-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .course-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+        }
+        
+        .course-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .course-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+        
+        .course-section {
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .course-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        .course-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin: 25px 0;
+        }
+        
+        .exercise-box {
+            background-color: var(--yellow-light);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .exercise-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .code-block {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #4a6572;
+        }
+        
+        .copy-code-btn {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .copy-code-btn:hover {
+            background-color: #e6b30f;
+        }
+        
+        .schema-container {
+            background-color: white;
+            border: 1px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .schema-diagram {
+            display: inline-block;
+            margin: 20px 0;
+        }
+        
+        .schema-element {
+            display: inline-block;
+            padding: 15px 25px;
+            margin: 10px;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            min-width: 120px;
+        }
+        
+        .schema-arrow {
+            display: inline-block;
+            margin: 0 15px;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        
+        .course-sidebar {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 90px;
+        }
+        
+        .course-progress {
+            margin-bottom: 30px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: var(--gray-light);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--secondary-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .resources-list {
+            margin-top: 30px;
+        }
+        
+        .resource-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: var(--gray-light);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+        
+        .resource-item:hover {
+            background-color: var(--yellow-light);
+            transform: translateX(5px);
+        }
+        
+        .resource-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+        
+        .course-completion {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            background-color: var(--yellow-light);
+            border-radius: var(--border-radius);
+        }
+        
+        .completion-btn {
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        @media (max-width: 992px) {
+            .course-sidebar {
+                position: static;
+                margin-top: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .course-header,
+            .course-content {
+                padding: 25px;
+            }
+            .course-title {
+                font-size: 2rem;
+            }
+            .course-actions {
+                flex-direction: column;
+            }
+            .course-actions .btn {
+                width: 100%;
+            }
+            .schema-element {
+                min-width: 100px;
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">JT</div>
+                <span>JobInTech<span class="logo-highlight">Édu</span></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="cours.html"><i class="fas fa-book-open"></i> Cours</a></li>
+                <li><a href="cours-detail.html" class="active"><i class="fas fa-graduation-cap"></i> Cours Actif</a></li>
+                <li><a href="profile.html"><i class="fas fa-user"></i> Profil</a></li>
+                <li><a href="#" id="logoutBtn" class="btn-login"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Détail du cours -->
+    <div class="course-detail-container">
+        <div class="container">
+            <div class="course-header">
+                <h1 class="course-title">Les qualités et les défauts d'une personne</h1>
+
+                <div class="course-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Durée : 2 heures</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-signal"></i>
+                        <span>Niveau : Intermédiaire</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-tag"></i>
+                        <span>Catégorie : Compétences personnelles</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-users"></i>
+                        <span>Étudiants : 142</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-star"></i>
+                        <span>Note : 4.8/5</span>
+                    </div>
+                </div>
+
+                <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 25px;">
+                    Ce cours vous apprendra à identifier vos forces et vos faiblesses, à développer vos qualités personnelles et à travailler sur vos points d'amélioration pour exceller dans votre vie professionnelle et personnelle.
+                </p>
+
+                <div class="course-actions">
+                    <button class="btn btn-primary" id="startCourseBtn">
+                        <i class="fas fa-play"></i> Commencer le cours
+                    </button>
+                    <button class="btn btn-light" id="downloadCourseBtn">
+                        <i class="fas fa-download"></i> Télécharger
+                    </button>
+                    <button class="btn btn-light" id="bookmarkCourseBtn">
+                        <i class="fas fa-bookmark"></i> Marquer
+                    </button>
+                    <button class="btn btn-light" id="shareCourseBtn">
+                        <i class="fas fa-share-alt"></i> Partager
+                    </button>
+                </div>
+            </div>
+
+            <div class="course-layout" style="display: grid; grid-template-columns: 1fr 300px; gap: 40px;">
+                <!-- Contenu principal -->
+                <div class="course-content">
+                    <!-- Introduction -->
+                    <div class="course-section">
+                        <h2 class="section-title">Introduction</h2>
+                        <p>Bienvenue dans ce cours sur l'auto-évaluation et le développement personnel. Dans un monde professionnel en constante évolution, la connaissance de soi est devenue une compétence essentielle pour réussir.</p>
+
+                        <img src="images/cours/qualites-defauts.jpg" alt="Développement personnel" class="course-image" onerror="this.src='https://via.placeholder.com/800x400/2c3e50/f1c40f?text=Qualités+et+Défauts'">
+
+                        <h3>Objectifs d'apprentissage</h3>
+                        <ul>
+                            <li>Comprendre l'importance de la conscience de soi</li>
+                            <li>Identifier ses qualités personnelles et professionnelles</li>
+                            <li>Reconnaître ses points d'amélioration</li>
+                            <li>Développer un plan d'action personnel</li>
+                            <li>Appliquer des techniques de développement continu</li>
+                        </ul>
+                    </div>
+
+                    <!-- Section 1 -->
+                    <div class="course-section">
+                        <h2 class="section-title">1. Qu'est-ce qu'une qualité ?</h2>
+                        <p>Une qualité est une caractéristique positive d'une personne qui lui permet d'accomplir ses tâches efficacement et de maintenir de bonnes relations avec les autres. Les qualités peuvent être innées ou acquises.</p>
+
+                        <div class="exercise-box">
+                            <div class="exercise-title">
+                                <i class="fas fa-lightbulb"></i>
+                                <h4>Exercice de réflexion</h4>
+                            </div>
+                            <p>Pensez à trois personnes que vous admirez dans votre entourage professionnel. Quelles sont leurs principales qualités ?</p>
+                            <textarea style="width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: var(--border-radius); margin-top: 15px; min-height: 100px;" placeholder="Écrivez votre réflexion ici..."></textarea>
+                        </div>
+
+                        <h3>Types de qualités</h3>
+
+                        <!-- Tableau des qualités -->
+                        <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+                            <thead>
+                                <tr style="background-color: var(--yellow-light);">
+                                    <th style="padding: 15px; text-align: left; border: 1px solid #ddd;">Catégorie</th>
+                                    <th style="padding: 15px; text-align: left; border: 1px solid #ddd;">Exemples</th>
+                                    <th style="padding: 15px; text-align: left; border: 1px solid #ddd;">Impact</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 15px; border: 1px solid #ddd;">Personnelles</td>
+                                    <td style="padding: 15px; border: 1px solid #ddd;">Empathie, intégrité, persévérance</td>
+                                    <td style="padding: 15px; border: 1px solid #ddd;">Confiance en soi, résilience</td>
+                                </tr>
+                                <tr style="background-color: #f8f9fa;">
+                                    <td style="padding: 15px; border: 1px solid #ddd;">Professionnelles</td>
+                                    <td style="padding: 15px; border: 1px solid #ddd;">Rigueur, organisation, leadership</td>
+                                    <td style="padding: 15px; border: 1px solid #ddd;">Performance, progression de carrière</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 15px; border: 1px solid #ddd;">Relationnelles</td>
+                                    <td style="padding: 15px; border: 1px solid #ddd;">Écoute active, communication, collaboration</td>
+                                    <td style="padding: 15px; border: 1px solid #ddd;">Réseau professionnel, travail d'équipe</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Section 2 -->
+                    <div class="course-section">
+                        <h2 class="section-title">2. Identifier ses défauts</h2>
+                        <p>Un défaut n'est pas nécessairement une faiblesse, mais plutôt un point d'amélioration. La reconnaissance de ses défauts est le premier pas vers le développement personnel.</p>
+
+                        <!-- Schéma de communication -->
+                        <div class="schema-container">
+                            <h4 style="margin-bottom: 20px; color: var(--primary-color);">
+                                <i class="fas fa-project-diagram"></i> Processus d'auto-évaluation
+                            </h4>
+                            <div class="schema-diagram">
+                                <div style="display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap;">
+                                    <div class="schema-element" style="background-color: var(--secondary-color);">
+                                        <i class="fas fa-search"></i><br> Observation
+                                    </div>
+                                    <div class="schema-arrow">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </div>
+                                    <div class="schema-element" style="background-color: #3498db; color: white;">
+                                        <i class="fas fa-brain"></i><br> Analyse
+                                    </div>
+                                    <div class="schema-arrow">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </div>
+                                    <div class="schema-element" style="background-color: #2ecc71; color: white;">
+                                        <i class="fas fa-clipboard-check"></i><br> Plan d'action
+                                    </div>
+                                </div>
+                            </div>
+                            <p style="margin-top: 20px; color: var(--text-light); font-size: 0.9rem;">
+                                Ce schéma illustre le processus continu d'auto-évaluation et d'amélioration.
+                            </p>
+                        </div>
+
+                        <!-- Exemple de code -->
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span style="color: #ecf0f1; font-family: monospace;">auto-evaluation.js</span>
+                                <button class="copy-code-btn" onclick="copyCode(this)">
+                                    <i class="fas fa-copy"></i> Copier le code
+                                </button>
+                            </div>
+                            <pre style="margin: 0; white-space: pre-wrap;">
+// Fonction d'auto-évaluation des qualités
+function autoEvaluation(personne) {
+    const qualites = [];
+    const pointsAmelioration = [];
+    
+    // Analyse des compétences
+    personne.competences.forEach(competence => {
+        if (competence.niveau >= 7) {
+            qualites.push(competence.nom);
+        } else {
+            pointsAmelioration.push({
+                nom: competence.nom,
+                niveauActuel: competence.niveau,
+                objectif: 7
+            });
+        }
+    });
+    
+    return {
+        forces: qualites,
+        ameliorations: pointsAmelioration,
+        scoreGlobal: (qualites.length / personne.competences.length) * 10
+    };
+}
+
+// Exemple d'utilisation
+const monProfil = {
+    nom: "Marie Dubois",
+    competences: [
+        { nom: "Communication", niveau: 8 },
+        { nom: "Organisation", niveau: 9 },
+        { nom: "Gestion du temps", niveau: 6 },
+        { nom: "Leadership", niveau: 7 },
+        { nom: "Résolution de problèmes", niveau: 8 }
+    ]
+};
+
+const evaluation = autoEvaluation(monProfil);
+console.log("Forces :", evaluation.forces);
+console.log("Points à améliorer :", evaluation.ameliorations);
+                            </pre>
+                        </div>
+                    </div>
+
+                    <!-- Section 3 -->
+                    <div class="course-section">
+                        <h2 class="section-title">3. Développement d'un plan d'action</h2>
+                        <p>Une fois vos qualités et défauts identifiés, il est temps de créer un plan d'action concret pour votre développement.</p>
+
+                        <!-- Étapes du plan -->
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 25px 0;">
+                            <div class="card" style="text-align: center; padding: 25px;">
+                                <div style="width: 60px; height: 60px; background-color: var(--secondary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: var(--primary-color); font-size: 1.5rem;">
+                                    1
+                                </div>
+                                <h4>Priorisation</h4>
+                                <p>Identifiez 2-3 points d'amélioration prioritaires</p>
+                            </div>
+
+                            <div class="card" style="text-align: center; padding: 25px;">
+                                <div style="width: 60px; height: 60px; background-color: var(--secondary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: var(--primary-color); font-size: 1.5rem;">
+                                    2
+                                </div>
+                                <h4>Objectifs SMART</h4>
+                                <p>Définissez des objectifs spécifiques et mesurables</p>
+                            </div>
+
+                            <div class="card" style="text-align: center; padding: 25px;">
+                                <div style="width: 60px; height: 60px; background-color: var(--secondary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: var(--primary-color); font-size: 1.5rem;">
+                                    3
+                                </div>
+                                <h4>Actions concrètes</h4>
+                                <p>Planifiez des actions spécifiques pour chaque objectif</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conclusion -->
+                    <div class="course-section">
+                        <h2 class="section-title">Conclusion</h2>
+                        <p>Le développement personnel est un voyage continu, pas une destination. En identifiant régulièrement vos qualités et défauts, vous pouvez continuellement vous améliorer et atteindre votre plein potentiel.</p>
+
+                        <div class="exercise-box">
+                            <div class="exercise-title">
+                                <i class="fas fa-tasks"></i>
+                                <h4>Quiz de fin de cours</h4>
+                            </div>
+                            <p>Testez vos connaissances avec ce quiz rapide :</p>
+
+                            <div style="margin-top: 20px;">
+                                <div style="margin-bottom: 15px;">
+                                    <p style="font-weight: 500;">1. Quel est le premier pas dans le processus d'auto-évaluation ?</p>
+                                    <div style="display: grid; gap: 10px; margin-top: 10px;">
+                                        <label style="display: flex; align-items: center; gap: 10px;">
+                                            <input type="radio" name="q1">
+                                            <span>Créer un plan d'action</span>
+                                        </label>
+                                        <label style="display: flex; align-items: center; gap: 10px;">
+                                            <input type="radio" name="q1" checked>
+                                            <span>Observation de soi</span>
+                                        </label>
+                                        <label style="display: flex; align-items: center; gap: 10px;">
+                                            <input type="radio" name="q1">
+                                            <span>Demander des feedbacks</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-primary" style="margin-top: 15px;">
+                                    <i class="fas fa-paper-plane"></i> Soumettre le quiz
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="course-sidebar">
+                    <!-- Progression -->
+                    <div class="course-progress">
+                        <h4 style="margin-bottom: 15px; color: var(--primary-color);">
+                            <i class="fas fa-chart-line"></i> Votre progression
+                        </h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 65%;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-light);">
+                            <span>65% complété</span>
+                            <span>1h18 / 2h00</span>
+                        </div>
+                    </div>
+
+                    <!-- Navigation du cours -->
+                    <div style="margin-bottom: 30px;">
+                        <h4 style="margin-bottom: 15px; color: var(--primary-color);">
+                            <i class="fas fa-list-ol"></i> Sections du cours
+                        </h4>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <a href="#introduction" style="padding: 12px 15px; background-color: var(--yellow-light); border-radius: var(--border-radius); color: var(--primary-color); font-weight: 500;">
+                                <i class="fas fa-play-circle"></i> Introduction
+                            </a>
+                            <a href="#section1" style="padding: 12px 15px; background-color: var(--yellow-light); border-radius: var(--border-radius); color: var(--primary-color); font-weight: 500;">
+                                <i class="fas fa-play-circle"></i> Qu'est-ce qu'une qualité ?
+                            </a>
+                            <a href="#section2" style="padding: 12px 15px; background-color: var(--secondary-color); border-radius: var(--border-radius); color: var(--primary-color); font-weight: 500;">
+                                <i class="fas fa-check-circle"></i> Identifier ses défauts
+                            </a>
+                            <a href="#section3" style="padding: 12px 15px; background-color: var(--gray-light); border-radius: var(--border-radius); color: var(--text-light);">
+                                <i class="fas fa-lock"></i> Plan d'action
+                            </a>
+                            <a href="#conclusion" style="padding: 12px 15px; background-color: var(--gray-light); border-radius: var(--border-radius); color: var(--text-light);">
+                                <i class="fas fa-lock"></i> Conclusion
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Ressources -->
+                    <div class="resources-list">
+                        <h4 style="margin-bottom: 15px; color: var(--primary-color);">
+                            <i class="fas fa-paperclip"></i> Ressources
+                        </h4>
+                        <div class="resource-item">
+                            <div class="resource-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500;">Guide d'auto-évaluation</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">PDF • 2.4 MB</div>
+                            </div>
+                        </div>
+
+                        <div class="resource-item">
+                            <div class="resource-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500;">Vidéo : Techniques de feedback</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">15:23 min</div>
+                            </div>
+                        </div>
+
+                        <div class="resource-item">
+                            <div class="resource-icon">
+                                <i class="fas fa-table"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500;">Modèle de plan d'action</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">Excel • 1.1 MB</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificat -->
+                    <div class="course-completion">
+                        <i class="fas fa-award" style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 15px;"></i>
+                        <h4 style="margin-bottom: 10px;">Certificat de complétion</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 20px;">
+                            Terminez ce cours pour obtenir votre certificat
+                        </p>
+                        <button class="btn btn-primary completion-btn" id="completeCourseBtn">
+                            <i class="fas fa-trophy"></i> Terminer le cours
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-section">
+                <h3>JobInTech Éducation</h3>
+                <p>Développez vos compétences professionnelles avec nos cours personnalisés.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Cours populaires</h3>
+                <ul>
+                    <li><a href="cours-detail.html">Qualités et Défauts</a></li>
+                    <li><a href="#">Schémas de Communication</a></li>
+                    <li><a href="#">Gestion d'équipe</a></li>
+                    <li><a href="#">Écoute active</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Centre d'aide</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Conditions d'utilisation</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul class="contact-info">
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Rue de l'Éducation, Paris</li>
+                    <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                    <li><i class="fas fa-envelope"></i> contact@jobintech-education.fr</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2023 JobInTech Éducation. Tous droits réservés. | Projet de la collectif et le commerce</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Vérifier l'authentification
+            if (!auth.isLoggedIn()) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Fonction pour copier le code
+            window.copyCode = function(button) {
+                const codeBlock = button.closest('.code-block').querySelector('pre');
+                const codeText = codeBlock.textContent;
+
+                navigator.clipboard.writeText(codeText).then(() => {
+                    const originalText = button.innerHTML;
+                    button.innerHTML = '<i class="fas fa-check"></i> Copié !';
+                    button.style.backgroundColor = '#2ecc71';
+
+                    setTimeout(() => {
+                        button.innerHTML = originalText;
+                        button.style.backgroundColor = '';
+                    }, 2000);
+                });
+            };
+
+            // Gestion des boutons
+            document.getElementById('startCourseBtn').addEventListener('click', function() {
+                showMessage('success', 'Cours démarré ! Bon apprentissage.');
+                document.getElementById('progressFill').style.width = '75%';
+            });
+
+            document.getElementById('completeCourseBtn').addEventListener('click', function() {
+                if (confirm('Terminer ce cours et obtenir votre certificat ?')) {
+                    showMessage('success', 'Félicitations ! Vous avez terminé le cours. Votre certificat est disponible dans votre profil.');
+                    document.getElementById('progressFill').style.width = '100%';
+                    this.disabled = true;
+                    this.innerHTML = '<i class="fas fa-check"></i> Cours terminé';
+                }
+            });
+
+            document.getElementById('downloadCourseBtn').addEventListener('click', function() {
+                showMessage('info', 'Téléchargement du cours en cours de préparation...');
+            });
+
+            document.getElementById('bookmarkCourseBtn').addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('fa-bookmark')) {
+                    icon.className = 'fas fa-bookmark';
+                    showMessage('success', 'Cours ajouté à vos favoris');
+                } else {
+                    icon.className = 'far fa-bookmark';
+                    showMessage('info', 'Cours retiré de vos favoris');
+                }
+            });
+
+            document.getElementById('shareCourseBtn').addEventListener('click', function() {
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Les qualités et les défauts d\'une personne',
+                        text: 'Découvrez ce cours sur JobInTech Éducation',
+                        url: window.location.href
+                    });
+                } else {
+                    prompt('Partagez ce lien :', window.location.href);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

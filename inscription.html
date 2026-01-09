@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - JobInTech Éducation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1><i class="fas fa-graduation-cap"></i> JobInTech Éducatif</h1>
+                <p>Formation des enseignants</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="cours.html"><i class="fas fa-book-open"></i> Cours</a></li>
+                <li><a href="resume.html"><i class="fas fa-file-alt"></i> Résumés</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Connexion</a></li>
+                <li><a href="inscription.html" class="active"><i class="fas fa-user-plus"></i> Inscription</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- En-tête de page -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Inscription à la formation</h1>
+            <p>Rejoignez la communauté des enseignants JobInTech</p>
+        </div>
+    </header>
+
+    <!-- Formulaire d'inscription -->
+    <section class="section">
+        <div class="container">
+            <div class="form-container">
+                <h2 class="section-title">Créer un compte</h2>
+
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" class="form-control" placeholder="Votre nom" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prenom">Prénom</label>
+                        <input type="text" id="prenom" class="form-control" placeholder="Votre prénom" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Adresse email</label>
+                        <input type="email" id="email" class="form-control" placeholder="votre.email@jobintech.fr" required>
+                        <small style="color: var(--text-light);">Utilisez votre email professionnel JobInTech</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Mot de passe</label>
+                        <input type="password" id="password" class="form-control" placeholder="Créez un mot de passe" required>
+                        <small style="color: var(--text-light);">Minimum 6 caractères</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirmer le mot de passe</label>
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="Répétez votre mot de passe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="terms" required>
+                            J'accepte les <a href="#">conditions d'utilisation</a> et la <a href="#">politique de confidentialité</a>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">S'inscrire</button>
+                    </div>
+
+                    <div class="form-links">
+                        <p>Déjà inscrit ? <a href="login.html">Connectez-vous ici</a></p>
+                    </div>
+                </form>
+            </div>
+
+            <!-- PLACEHOLDER: Avantages de l'inscription -->
+            <div class="text-center" style="margin-top: 3rem;">
+                <h3>Avantages de l'inscription</h3>
+                <div class="suggestions-grid" style="margin-top: 1.5rem;">
+                    <div class="suggestion-card">
+                        <h4><i class="fas fa-video"></i> Cours en ligne</h4>
+                        <p>Accédez à tous les modules de formation sur les modèles de communication.</p>
+                    </div>
+
+                    <div class="suggestion-card">
+                        <h4><i class="fas fa-file-download"></i> Ressources</h4>
+                        <p>Téléchargez les supports de cours, schémas et fiches pratiques.</p>
+                    </div>
+
+                    <div class="suggestion-card">
+                        <h4><i class="fas fa-certificate"></i> Certification</h4>
+                        <p>Obtenez une attestation de formation après complétion des modules.</p>
+                    </div>
+
+                    <div class="suggestion-card">
+                        <h4><i class="fas fa-comments"></i> Communauté</h4>
+                        <p>Échangez avec d'autres enseignants et formateurs JobInTech.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-robot"></i> Assistant Éducatif</h3>
+            <button class="chatbot-close" id="chatbotClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <p>Une question sur l'inscription ? Je peux vous aider !</p>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Posez votre question ici...">
+            <button id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JobInTech Éducatif</h3>
+                    <p>Formation continue des enseignants en modèles de communication.</p>
+                    <p><i class="fas fa-envelope"></i> contact@jobintech-education.fr</p>
+                    <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="cours.html">Cours en ligne</a></li>
+                        <li><a href="resume.html">Résumés</a></li>
+                        <li><a href="login.html">Espace enseignants</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Ressources</h3>
+                    <ul>
+                        <li><a href="#">Bibliographie</a></li>
+                        <li><a href="#">Glossaire</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Support technique</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 JobInTech Éducation. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
