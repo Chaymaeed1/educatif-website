@@ -258,7 +258,7 @@ class EditorUtils {
                     ${courseData.content}
                     
                     <footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #eee; text-align: center; color: #7f8c8d; font-size: 0.9rem;">
-                        <p>© ${new Date().getFullYear()} JobInTech Éducation - Cours exporté le ${new Date().toLocaleDateString('fr-FR')}</p>
+                        <p>© ${new Date().getFullYear()} EduSkills Academy - Cours exporté le ${new Date().toLocaleDateString('fr-FR')}</p>
                     </footer>
                 </body>
                 </html>

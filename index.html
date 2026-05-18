@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JobInTech Éducation - Modèles de Communication</title>
+    <title>EduSkills Academy - Modèles de Communication</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/chatbot.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -15,13 +15,14 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="logo">
-                <h1><i class="fas fa-graduation-cap"></i> JobInTech Éducatif</h1>
+                <h1><i class="fas fa-graduation-cap"></i> EduSkills Academy</h1>
                 <p>Formation des enseignants</p>
             </div>
             <ul class="nav-menu">
                 <li><a href="index.html" class="active"><i class="fas fa-home"></i> Accueil</a></li>
                 <li><a href="cours.html"><i class="fas fa-book-open"></i> Cours</a></li>
                 <li><a href="resume.html"><i class="fas fa-file-alt"></i> Résumés</a></li>
+                <li><a href="forum.html"><i class="fas fa-comments"></i> Communauté</a></li>
                 <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Connexion</a></li>
                 <li><a href="inscription.html"><i class="fas fa-user-plus"></i> Inscription</a></li>
             </ul>
@@ -37,7 +38,7 @@
     <header class="hero">
         <div class="hero-content">
             <h1>Modèles de Communication en Éducation</h1>
-            <p>Formation destinée aux enseignants de JobInTech - Comprendre et appliquer les modèles de communication en contexte éducatif et informatique</p>
+            <p>Formation destinée aux enseignants d'EduSkills - Comprendre et appliquer les modèles de communication en contexte éducatif et informatique</p>
             <a href="#presentation" class="btn btn-primary">Découvrir</a>
         </div>
         <div class="hero-image">
@@ -55,26 +56,56 @@
                     <div class="card-icon">
                         <i class="fas fa-bullseye"></i>
                     </div>
-                    <h3>Objectifs de Communication en Général</h3>
+                    <h3>Objectifs de la Communication</h3>
                     <div class="card-content">
-                        <!-- PLACEHOLDER: Insérez votre contenu ici -->
-                        <p>La communication est un processus essentiel dans toute interaction humaine. Elle vise à...</p>
+                        <p>La communication humaine est un flux dynamique visant à créer de la valeur, transmettre des informations, et aligner les actions entre collaborateurs.</p>
 
-                        <!-- PLACEHOLDER: Ajoutez vos schémas ici -->
-                        <div class="schema-placeholder">
-                            <p><strong>Insérez votre schéma 1 ici</strong></p>
-                            <div class="schema-img-placeholder">
-                                <i class="fas fa-image"></i>
-                                <p>Schéma: Objectifs de communication</p>
-                            </div>
+                        <!-- Premium Inline SVG Schema 1: Communication Loop -->
+                        <div class="schema-placeholder" style="background: #0f172a; padding: 15px; border-radius: 12px; border: 1px solid #1e293b; margin-top: 15px;">
+                            <svg viewBox="0 0 400 180" width="100%" height="100%" style="display: block;">
+                                <!-- Definitions for Gradients -->
+                                <defs>
+                                    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#3b82f6" />
+                                        <stop offset="100%" stop-color="#1d4ed8" />
+                                    </linearGradient>
+                                    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#8b5cf6" />
+                                        <stop offset="100%" stop-color="#6d28d9" />
+                                    </linearGradient>
+                                    <linearGradient id="pinkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#ec4899" />
+                                        <stop offset="100%" stop-color="#be185d" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Connections -->
+                                <path d="M 90 90 Q 200 40 310 90" fill="none" stroke="url(#purpleGrad)" stroke-width="3" stroke-dasharray="5 3"/>
+                                <polygon points="310,90 300,83 304,92" fill="#8b5cf6"/>
+                                
+                                <path d="M 310 90 Q 200 140 90 90" fill="none" stroke="url(#pinkGrad)" stroke-width="3"/>
+                                <polygon points="90,90 100,97 96,88" fill="#ec4899"/>
+
+                                <!-- Nodes -->
+                                <circle cx="90" cy="90" r="30" fill="url(#blueGrad)" filter="drop-shadow(0px 4px 8px rgba(59,130,246,0.5))"/>
+                                <text x="90" y="94" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" font-family="system-ui">ÉMETTEUR</text>
+                                
+                                <circle cx="310" cy="90" r="30" fill="url(#blueGrad)" filter="drop-shadow(0px 4px 8px rgba(59,130,246,0.5))"/>
+                                <text x="310" y="94" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" font-family="system-ui">RÉCEPTEUR</text>
+
+                                <!-- Labels -->
+                                <rect x="150" y="30" width="100" height="24" rx="12" fill="#1e293b" stroke="#8b5cf6" stroke-width="1"/>
+                                <text x="200" y="46" fill="#a78bfa" font-size="10" font-weight="600" text-anchor="middle" font-family="system-ui">Message / Canal</text>
+                                
+                                <rect x="150" y="126" width="100" height="24" rx="12" fill="#1e293b" stroke="#ec4899" stroke-width="1"/>
+                                <text x="200" y="142" fill="#f472b6" font-size="10" font-weight="600" text-anchor="middle" font-family="system-ui">Feedback Loop</text>
+                            </svg>
                         </div>
 
-                        <ul>
-                            <li>Transmettre des informations et des connaissances</li>
-                            <li>Influencer et persuader</li>
-                            <li>Exprimer des émotions et des sentiments</li>
-                            <li>Établir et maintenir des relations</li>
-                            <li>Résoudre des problèmes et prendre des décisions</li>
+                        <ul style="margin-top: 15px;">
+                            <li>Transmettre des informations et des connaissances clés</li>
+                            <li>Échanger un feedback constructif et continu</li>
+                            <li>Établir des relations professionnelles saines</li>
+                            <li>Résoudre des problèmes et coordonner les actions</li>
                         </ul>
                     </div>
                 </div>
@@ -83,26 +114,53 @@
                     <div class="card-icon">
                         <i class="fas fa-laptop-code"></i>
                     </div>
-                    <h3>Communication dans le Cadre Informatique</h3>
+                    <h3>Modèle Réseau Informatique</h3>
                     <div class="card-content">
-                        <!-- PLACEHOLDER: Insérez votre contenu ici -->
-                        <p>Dans le contexte informatique, la communication prend des dimensions spécifiques...</p>
+                        <p>Dans l'informatique, la communication est structurée sous forme de couches logiques, garantissant l'intégrité et la fiabilité des échanges de paquets de données.</p>
 
-                        <!-- PLACEHOLDER: Ajoutez vos schémas ici -->
-                        <div class="schema-placeholder">
-                            <p><strong>Insérez votre schéma 2 ici</strong></p>
-                            <div class="schema-img-placeholder">
-                                <i class="fas fa-image"></i>
-                                <p>Schéma: Modèle OSI ou autre modèle informatique</p>
-                            </div>
+                        <!-- Premium Inline SVG Schema 2: Network / OSI Stack -->
+                        <div class="schema-placeholder" style="background: #0f172a; padding: 15px; border-radius: 12px; border: 1px solid #1e293b; margin-top: 15px;">
+                            <svg viewBox="0 0 400 180" width="100%" height="100%" style="display: block;">
+                                <defs>
+                                    <linearGradient id="layer1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#06b6d4" />
+                                        <stop offset="100%" stop-color="#0891b2" />
+                                    </linearGradient>
+                                    <linearGradient id="layer2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#6366f1" />
+                                        <stop offset="100%" stop-color="#4f46e5" />
+                                    </linearGradient>
+                                    <linearGradient id="layer3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#8b5cf6" />
+                                        <stop offset="100%" stop-color="#7c3aed" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Stack layers -->
+                                <rect x="50" y="20" width="300" height="32" rx="6" fill="url(#layer1)" filter="drop-shadow(0px 2px 4px rgba(6,182,212,0.3))"/>
+                                <text x="200" y="41" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle" font-family="system-ui">1. Couche Application (HTTP, DNS)</text>
+
+                                <rect x="50" y="65" width="300" height="32" rx="6" fill="url(#layer2)" filter="drop-shadow(0px 2px 4px rgba(99,102,241,0.3))"/>
+                                <text x="200" y="86" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle" font-family="system-ui">2. Couche Transport (TCP / UDP)</text>
+
+                                <rect x="50" y="110" width="300" height="32" rx="6" fill="url(#layer3)" filter="drop-shadow(0px 2px 4px rgba(139,92,246,0.3))"/>
+                                <text x="200" y="131" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle" font-family="system-ui">3. Couche Réseau et Physique (IP / Câbles)</text>
+
+                                <!-- Flow Arrows -->
+                                <path d="M 25 25 L 25 125" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+                                <polygon points="25,128 20,119 30,119" fill="#e2e8f0"/>
+                                <text x="18" y="78" fill="#94a3b8" font-size="9" text-anchor="middle" transform="rotate(-90 18 78)" font-family="system-ui">Encapsulation</text>
+
+                                <path d="M 375 125 L 375 25" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+                                <polygon points="375,22 370,31 380,31" fill="#e2e8f0"/>
+                                <text x="382" y="78" fill="#94a3b8" font-size="9" text-anchor="middle" transform="rotate(90 382 78)" font-family="system-ui">Décapsulation</text>
+                            </svg>
                         </div>
 
-                        <ul>
-                            <li>Communication homme-machine (interfaces utilisateur)</li>
-                            <li>Communication machine-machine (protocoles réseaux)</li>
-                            <li>Transmission de données et gestion des erreurs</li>
-                            <li>Sécurité et confidentialité des échanges</li>
-                            <li>Modèles de référence (OSI, TCP/IP)</li>
+                        <ul style="margin-top: 15px;">
+                            <li>Architecture client-serveur robuste</li>
+                            <li>Découpage en couches fonctionnelles standardisées</li>
+                            <li>Gestion du protocole de transmission TCP/IP</li>
+                            <li>Sécurisation des points d'accès réseau</li>
                         </ul>
                     </div>
                 </div>
@@ -111,26 +169,50 @@
                     <div class="card-icon">
                         <i class="fas fa-chalkboard-teacher"></i>
                     </div>
-                    <h3>Communication en Contexte Éducatif</h3>
+                    <h3>Communication Éducative</h3>
                     <div class="card-content">
-                        <!-- PLACEHOLDER: Insérez votre contenu ici -->
-                        <p>Dans l'enseignement, la communication est multidirectionnelle...</p>
+                        <p>Dans l'enseignement, le modèle est centré sur le dialogue, la bienveillance, et la validation continue de la bonne compréhension de chaque apprenant.</p>
 
-                        <!-- PLACEHOLDER: Ajoutez vos schémas ici -->
-                        <div class="schema-placeholder">
-                            <p><strong>Insérez votre schéma 3 ici</strong></p>
-                            <div class="schema-img-placeholder">
-                                <i class="fas fa-image"></i>
-                                <p>Schéma: Modèle de communication éducative</p>
-                            </div>
+                        <!-- Premium Inline SVG Schema 3: Educational Communication -->
+                        <div class="schema-placeholder" style="background: #0f172a; padding: 15px; border-radius: 12px; border: 1px solid #1e293b; margin-top: 15px;">
+                            <svg viewBox="0 0 400 180" width="100%" height="100%" style="display: block;">
+                                <defs>
+                                    <linearGradient id="teacherGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#10b981" />
+                                        <stop offset="100%" stop-color="#047857" />
+                                    </linearGradient>
+                                    <linearGradient id="studentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#f59e0b" />
+                                        <stop offset="100%" stop-color="#d97706" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Interactive Bridge -->
+                                <path d="M 110 90 L 290 90" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
+                                
+                                <path d="M 100 80 Q 200 30 300 80" fill="none" stroke="#10b981" stroke-width="3"/>
+                                <polygon points="300,80 290,75 294,84" fill="#10b981"/>
+                                
+                                <path d="M 300 100 Q 200 150 100 100" fill="none" stroke="#f59e0b" stroke-width="3"/>
+                                <polygon points="100,100 110,105 106,96" fill="#f59e0b"/>
+
+                                <!-- Nodes -->
+                                <circle cx="70" cy="90" r="35" fill="url(#teacherGrad)" filter="drop-shadow(0px 4px 6px rgba(16,185,129,0.4))"/>
+                                <text x="70" y="94" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" font-family="system-ui">ENSEIGNANT</text>
+
+                                <circle cx="330" cy="90" r="35" fill="url(#studentGrad)" filter="drop-shadow(0px 4px 6px rgba(245,158,11,0.4))"/>
+                                <text x="330" y="94" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" font-family="system-ui">APPRENANT</text>
+
+                                <!-- Text overlays -->
+                                <text x="200" y="40" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle" font-family="system-ui">Savoir & Accompagnement</text>
+                                <text x="200" y="150" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle" font-family="system-ui">Formative Feedback</text>
+                            </svg>
                         </div>
 
-                        <ul>
-                            <li>Communication enseignant-élève</li>
-                            <li>Communication entre élèves (travail collaboratif)</li>
-                            <li>Communication avec les parents et l'institution</li>
-                            <li>Utilisation des TICE (Technologies de l'Information et de la Communication pour l'Enseignement)</li>
-                            <li>Feedback et évaluation formative</li>
+                        <ul style="margin-top: 15px;">
+                            <li>Pédagogie active et collaboration bilatérale</li>
+                            <li>Intégration d'outils interactifs (TICE)</li>
+                            <li>Validation formative et co-évaluation</li>
+                            <li>Gestion positive et constructive du climat de classe</li>
                         </ul>
                     </div>
                 </div>
@@ -141,29 +223,22 @@
     <!-- Section des cours déjà effectués -->
     <section class="section bg-light">
         <div class="container">
-            <h2 class="section-title">Cours déjà réalisés à JobInTech</h2>
+            <h2 class="section-title">Cours déjà réalisés à EduSkills</h2>
             <p class="section-subtitle">Sessions de formation des enseignants</p>
 
             <div class="cours-grid">
-                <!-- PLACEHOLDER: Liste des cours - À compléter manuellement -->
                 <div class="cours-card">
                     <h3>Module 1: Introduction aux modèles de communication</h3>
                     <div class="cours-content">
-                        <!-- PLACEHOLDER: Contenu du cours -->
-                        <p><strong>Date:</strong> [Insérer la date de la session]</p>
-                        <p><strong>Objectifs:</strong> [Insérer les objectifs du module]</p>
-                        <p><strong>Contenu:</strong> [Décrire brièvement le contenu]</p>
+                        <p><strong>Date:</strong> 12 Février 2026</p>
+                        <p><strong>Objectifs:</strong> Poser les bases théoriques de la transmission des informations en grand groupe.</p>
+                        <p><strong>Contenu:</strong> Étude des concepts d'encodage, décodage, canal de transmission et réduction des bruits physiques ou psychologiques dans la salle de classe.</p>
 
-                        <!-- PLACEHOLDER: Ajoutez vos schémas/syntaxes ici -->
                         <div class="syntax-placeholder">
-                            <p><strong>Syntaxes/Modèles abordés:</strong></p>
-                            <pre><code>// PLACEHOLDER: Insérez vos exemples de code ou syntaxes ici
-// Exemple: Modèle de Shannon et Weaver
-Émetteur → Message → Canal → Récepteur
-        ↑                      ↓
-    Codage                 Décodage
-        ↑                      ↓
-   Bruit/Interférence → Feedback</code></pre>
+                            <p><strong>Schéma de Shannon & Weaver:</strong></p>
+                            <pre><code>Émetteur → Encodage → Canal (Message) → Décodage → Récepteur
+    ▲                                                      │
+    └─────────────────── Feedback (Retour) ────────────────┘</code></pre>
                         </div>
                     </div>
                 </div>
@@ -171,21 +246,17 @@
                 <div class="cours-card">
                     <h3>Module 2: Modèles linéaires et interactifs</h3>
                     <div class="cours-content">
-                        <!-- PLACEHOLDER: Contenu du cours -->
-                        <p><strong>Date:</strong> [Insérer la date de la session]</p>
-                        <p><strong>Objectifs:</strong> [Insérer les objectifs du module]</p>
-                        <p><strong>Contenu:</strong> [Décrire brièvement le contenu]</p>
+                        <p><strong>Date:</strong> 25 Mars 2026</p>
+                        <p><strong>Objectifs:</strong> Comprendre comment les rôles d'émetteur et récepteur s'interchangent dynamiquement.</p>
+                        <p><strong>Contenu:</strong> Analyse approfondie du modèle de Jakobson, incluant les fonctions expressives, poétiques, conatives, métalinguistiques et phatiques.</p>
 
-                        <!-- PLACEHOLDER: Ajoutez vos schémas/syntaxes ici -->
                         <div class="syntax-placeholder">
-                            <p><strong>Syntaxes/Modèles abordés:</strong></p>
-                            <pre><code>// PLACEHOLDER: Insérez vos exemples de code ou syntaxes ici
-// Exemple: Modèle de Jakobson
-Contexte
-Message
-Émetteur -----------> Récepteur
-Contact
-Code</code></pre>
+                            <p><strong>Modèle de Roman Jakobson:</strong></p>
+                            <pre><code>              Contexte (Référentiel)
+                     Message
+Émetteur ────────────────────────────────────────> Récepteur
+               Contact (Canal physique)
+                     Code commun</code></pre>
                         </div>
                     </div>
                 </div>
@@ -193,19 +264,15 @@ Code</code></pre>
                 <div class="cours-card">
                     <h3>Module 3: Communication numérique et pédagogie</h3>
                     <div class="cours-content">
-                        <!-- PLACEHOLDER: Contenu du cours -->
-                        <p><strong>Date:</strong> [Insérer la date de la session]</p>
-                        <p><strong>Objectifs:</strong> [Insérer les objectifs du module]</p>
-                        <p><strong>Contenu:</strong> [Décrire brièvement le contenu]</p>
+                        <p><strong>Date:</strong> 18 Mai 2026</p>
+                        <p><strong>Objectifs:</strong> Connecter les modèles informatiques (OSI, Protocoles) à la communication d'apprentissage.</p>
+                        <p><strong>Contenu:</strong> Utilisation des plateformes LMS et des TICE comme canaux d'échange synchrones et asynchrones pour l'évaluation formative.</p>
 
-                        <!-- PLACEHOLDER: Ajoutez vos schémas/syntaxes ici -->
                         <div class="syntax-placeholder">
-                            <p><strong>Syntaxes/Modèles abordés:</strong></p>
-                            <pre><code>// PLACEHOLDER: Insérez vos exemples de code ou syntaxes ici
-// Exemple: Protocole de communication éducative
-Enseignant → Contenu pédagogique → Plateforme → Apprenant
-     ↓                                           ↑
-Évaluation ← Feedback ← Interaction ← Questions</code></pre>
+                            <p><strong>Flux de Feedback Digital:</strong></p>
+                            <pre><code>Enseignant (LMS Portal) ─── Données / Consigne ───> Étudiant
+    ▲                                                      │
+    └────────────── Évaluation Formative / QCM ────────────┘</code></pre>
                         </div>
                     </div>
                 </div>
@@ -265,7 +332,7 @@ Enseignant → Contenu pédagogique → Plateforme → Apprenant
         </div>
         <div class="chatbot-messages" id="chatbotMessages">
             <div class="message bot-message">
-                <p>Bonjour ! Je suis l'assistant de JobInTech. Je peux répondre à vos questions sur les modèles de communication. Que souhaitez-vous savoir ?</p>
+                <p>Bonjour ! Je suis l'assistant d'EduSkills. Je peux répondre à vos questions sur les modèles de communication. Que souhaitez-vous savoir ?</p>
             </div>
         </div>
         <div class="chatbot-input">
@@ -282,9 +349,9 @@ Enseignant → Contenu pédagogique → Plateforme → Apprenant
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>JobInTech Éducatif</h3>
+                    <h3>EduSkills Academy</h3>
                     <p>Formation continue des enseignants en modèles de communication.</p>
-                    <p><i class="fas fa-envelope"></i> contact@jobintech-education.maroc</p>
+                    <p><i class="fas fa-envelope"></i> contact@eduskills-education.maroc</p>
                     <p><i class="fas fa-phone"></i> +212 7 23 45 67 89</p>
                 </div>
 
@@ -310,7 +377,7 @@ Enseignant → Contenu pédagogique → Plateforme → Apprenant
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2025 JobInTech Éducation. Tous droits réservés.</p>
+                <p>&copy; 2025 EduSkills Academy. Tous droits réservés.</p>
             </div>
         </div>
     </footer>

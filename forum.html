@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communauté - EduSkills Academy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Modern Premium Forum Styles */
+        .forum-header {
+            background: linear-gradient(135deg, #1abc9c, #2c3e50);
+            color: white;
+            padding: 90px 0 60px;
+            margin-top: 70px;
+            text-align: center;
+        }
+
+        .forum-header h1 {
+            color: white;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .forum-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .forum-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            margin: 40px auto 80px;
+            max-width: 1200px;
+            padding: 0 20px;
+        }
+
+        /* Sidebar filter chips */
+        .forum-sidebar {
+            background-color: white;
+            border-radius: var(--border-radius, 12px);
+            box-shadow: var(--shadow, 0 5px 15px rgba(0,0,0,0.05));
+            padding: 25px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar-btn {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .category-title {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .filter-chip {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius, 8px);
+            cursor: pointer;
+            transition: var(--transition, all 0.3s ease);
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .filter-chip:hover, .filter-chip.active {
+            background-color: rgba(26, 188, 156, 0.1);
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .filter-chip i {
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        /* Main feed */
+        .forum-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .forum-search-bar {
+            display: flex;
+            gap: 15px;
+            background-color: white;
+            border-radius: var(--border-radius, 12px);
+            padding: 15px;
+            box-shadow: var(--shadow, 0 5px 15px rgba(0,0,0,0.05));
+            align-items: center;
+        }
+
+        .forum-search-bar input {
+            flex-grow: 1;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .forum-search-bar input:focus {
+            border-color: var(--accent-color);
+        }
+
+        /* Thread cards */
+        .thread-card {
+            background-color: white;
+            border-radius: var(--border-radius, 12px);
+            padding: 25px;
+            box-shadow: var(--shadow, 0 5px 15px rgba(0,0,0,0.05));
+            transition: var(--transition, all 0.3s ease);
+            cursor: pointer;
+            border-left: 5px solid transparent;
+        }
+
+        .thread-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-left-color: var(--accent-color);
+        }
+
+        .thread-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .author-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--primary-color);
+        }
+
+        .author-info span {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .role-tag {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .role-tag.prof {
+            background-color: rgba(26, 188, 156, 0.1);
+            color: var(--accent-color);
+        }
+
+        .role-tag.etudiant {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--secondary-color);
+        }
+
+        .thread-body h3 {
+            font-size: 1.3rem;
+            margin: 8px 0;
+            color: var(--primary-color);
+        }
+
+        .thread-body p {
+            color: var(--text-color);
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .thread-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f5f5f5;
+            padding-top: 15px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .thread-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .thread-stats span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Modal and discussion details */
+        .forum-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .forum-modal-content {
+            background-color: white;
+            border-radius: var(--border-radius, 12px);
+            width: 100%;
+            max-width: 650px;
+            animation: modalSlideIn 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .modal-header h2 {
+            color: white;
+            margin: 0;
+            font-size: 1.4rem;
+        }
+
+        .modal-close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 25px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        /* Form styling */
+        .forum-form-group {
+            margin-bottom: 20px;
+        }
+
+        .forum-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .forum-form-group input, .forum-form-group textarea, .forum-form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius, 8px);
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+        }
+
+        .forum-form-group input:focus, .forum-form-group textarea:focus, .forum-form-group select:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+
+        /* Comments styling */
+        .comments-list {
+            margin-top: 25px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .comment-item {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius, 8px);
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        /* Responsive details */
+        @media (max-width: 992px) {
+            .forum-container {
+                grid-template-columns: 1fr;
+            }
+            .forum-sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar"></nav>
+
+    <!-- Forum Hero Banner -->
+    <header class="forum-header">
+        <div class="container">
+            <h1>Espace Communautaire EduSkills</h1>
+            <p>Posez vos questions sur l'apprentissage des soft skills, échangez vos expériences et apprenez ensemble avec les étudiants et professeurs.</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="forum-container">
+        <!-- Sidebar filters -->
+        <aside class="forum-sidebar">
+            <button class="btn btn-primary sidebar-btn" id="newThreadBtn">
+                <i class="fas fa-plus-circle"></i> Nouvelle discussion
+            </button>
+
+            <h3 class="category-title">Catégories</h3>
+            <div class="filter-chip active" data-category="all">
+                <i class="fas fa-comments"></i> Toutes
+            </div>
+            <div class="filter-chip" data-category="Pédagogie active">
+                <i class="fas fa-chalkboard-teacher"></i> Pédagogie Active
+            </div>
+            <div class="filter-chip" data-category="Gestion du stress">
+                <i class="fas fa-shield-virus"></i> Gestion du Stress
+            </div>
+            <div class="filter-chip" data-category="Soft Skills">
+                <i class="fas fa-brain"></i> Soft Skills
+            </div>
+            <div class="filter-chip" data-category="Général">
+                <i class="fas fa-globe"></i> Général
+            </div>
+        </aside>
+
+        <!-- Main forum Feed -->
+        <main class="forum-feed">
+            <div class="forum-search-bar">
+                <i class="fas fa-search" style="color: var(--text-light); font-size: 1.2rem;"></i>
+                <input type="text" id="forumSearch" placeholder="Rechercher des discussions, mots clés...">
+            </div>
+
+            <!-- Feed card container -->
+            <div id="threadContainer">
+                <div style="text-align: center; padding: 50px 0;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--accent-color);"></i>
+                    <p style="margin-top: 15px;">Chargement des discussions communautaires...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Thread Modal -->
+    <div class="forum-modal" id="newThreadModal">
+        <div class="forum-modal-content">
+            <div class="modal-header">
+                <h2>Lancer une nouvelle discussion</h2>
+                <button class="modal-close-btn" id="closeNewThread">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="forum-form-group">
+                    <label for="threadTitleInput">Titre de la discussion</label>
+                    <input type="text" id="threadTitleInput" placeholder="Ex: Comment être plus confiant en entretien ?">
+                </div>
+                <div class="forum-form-group">
+                    <label for="threadCategorySelect">Catégorie</label>
+                    <select id="threadCategorySelect">
+                        <option value="Général">Général</option>
+                        <option value="Soft Skills">Soft Skills</option>
+                        <option value="Gestion du stress">Gestion du stress</option>
+                        <option value="Pédagogie active">Pédagogie active</option>
+                    </select>
+                </div>
+                <div class="forum-form-group">
+                    <label for="threadContentInput">Votre message</label>
+                    <textarea id="threadContentInput" rows="6" placeholder="Décrivez votre question ou partagez votre expérience de manière détaillée..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-light" id="cancelThreadBtn">Annuler</button>
+                <button class="btn btn-primary" id="submitThreadBtn">Publier</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thread Details Modal -->
+    <div class="forum-modal" id="threadDetailsModal">
+        <div class="forum-modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2 id="modalThreadTitle">Détails de la discussion</h2>
+                <button class="modal-close-btn" id="closeThreadDetails">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="thread-card" style="box-shadow: none; border-left: none; padding: 0; pointer-events: none;">
+                    <div class="thread-header">
+                        <div class="author-badge">
+                            <div class="author-avatar" id="modalThreadAvatar">J</div>
+                            <div class="author-info">
+                                <h4 id="modalThreadAuthorName">Pr. Kamal Alami</h4>
+                                <span id="modalThreadDate">Date</span>
+                            </div>
+                        </div>
+                        <span class="role-tag prof" id="modalThreadAuthorRole">Professeur</span>
+                    </div>
+                    <div class="thread-body">
+                        <h3 id="modalThreadMainTitle" style="margin-top: 10px;">Titre</h3>
+                        <p id="modalThreadContent" style="font-size: 1.1rem; white-space: pre-line;">Contenu complet...</p>
+                    </div>
+                </div>
+
+                <!-- Responses Section -->
+                <div class="comments-list">
+                    <h3 style="color: var(--primary-color); margin-bottom: 20px; font-size: 1.2rem;">
+                        <i class="fas fa-comments"></i> Réponses (<span id="modalReplyCount">0</span>)
+                    </h3>
+                    <div id="modalCommentsContainer"></div>
+                </div>
+
+                <!-- Add reply form -->
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+                    <div class="forum-form-group">
+                        <label for="replyInput" style="font-weight: 600;">Ajouter votre réponse</label>
+                        <textarea id="replyInput" rows="3" placeholder="Partagez vos conseils ou posez une question complémentaire..."></textarea>
+                    </div>
+                    <button class="btn btn-primary" id="submitReplyBtn" style="float: right;">Répondre</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/forum.js"></script>
+</body>
+
+</html>

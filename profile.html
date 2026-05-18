@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon Profil - JobInTech Éducation</title>
+    <title>Mon Profil - EduSkills Academy</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
@@ -651,7 +651,7 @@
         <div class="container nav-container">
             <a href="index.html" class="logo">
                 <i class="fas fa-comments"></i>
-                <span>JobInTech<span class="logo-highlight">Édu</span></span>
+                <span>EduSkills<span class="logo-highlight">Maroc</span></span>
             </a>
             <ul class="nav-menu">
                 <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
@@ -761,17 +761,11 @@
                         <div class="overview-card-icon">
                             <i class="fas fa-trophy"></i>
                         </div>
-                        <h3>Réussites</h3>
-                        <p>Certificats et badges obtenus</p>
-                        <div style="margin-top: 20px;">
-                            <div style="display: flex; gap: 15px; align-items: center;">
-                                <div style="width: 50px; height: 50px; background-color: #FFD700; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                                    <i class="fas fa-award"></i>
-                                </div>
-                                <div>
-                                    <h4 style="margin: 0; font-size: 1.1rem;">Expert en Communication</h4>
-                                    <p style="margin: 5px 0 0; color: var(--text-light); font-size: 0.9rem;">Obtenu le 15/12/2023</p>
-                                </div>
+                        <h3>Réussites & Badges</h3>
+                        <p>Médailles de compétences débloquées</p>
+                        <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 15px;" id="profile-badges-container">
+                            <div style="text-align: center; color: #a4b0be; font-size: 0.85rem; padding: 10px;">
+                                <i class="fas fa-spinner fa-spin"></i> Chargement des badges...
                             </div>
                         </div>
                     </div>
@@ -1313,7 +1307,7 @@
     <footer class="footer">
         <div class="container footer-container">
             <div class="footer-section">
-                <h3>JobInTech Éducation</h3>
+                <h3>EduSkills Academy</h3>
                 <p>Développez vos compétences professionnelles avec nos cours personnalisés.</p>
                 <div class="social-links">
                     <a href="#"><i class="fab fa-facebook"></i></a>
@@ -1348,14 +1342,14 @@
                 <ul class="contact-info">
                     <li><i class="fas fa-map-marker-alt"></i> 123 Rue de l'Éducation, Paris</li>
                     <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
-                    <li><i class="fas fa-envelope"></i> contact@jobintech-education.fr</li>
+                    <li><i class="fas fa-envelope"></i> contact@eduskills-education.ma</li>
                 </ul>
             </div>
         </div>
 
         <div class="footer-bottom">
             <div class="container">
-                <p>&copy; 2023 JobInTech Éducation. Tous droits réservés. | Projet de la collectif et le commerce</p>
+                <p>&copy; 2023 EduSkills Academy. Tous droits réservés. | Projet de la collectif et le commerce</p>
             </div>
         </div>
     </footer>
@@ -1364,90 +1358,35 @@
     <script src="js/main.js"></script>
     <script>
         // Données de l'utilisateur
-        const userData = {
+        let userData = {
             id: 1,
-            firstName: "Marie",
-            lastName: "Dubois",
-            email: "marie.dubois@email.com",
-            role: "professor",
-            roleText: "Professeur",
-            bio: "Enseignante en communication et développement personnel. Passionnée par le partage de connaissances.",
-            phone: "+33 6 12 34 56 78",
-            birthdate: "15/03/1985",
-            gender: "Féminin",
-            specialization: "Communication et développement personnel",
-            organization: "Université de Paris",
-            experience: "12 ans",
-            website: "www.mariedubois.fr",
-            country: "France",
-            city: "Paris",
-            address: "123 Rue de l'Éducation",
-            zipCode: "75015",
-            timezone: "UTC+1 (Paris)",
-            memberSince: "2023",
-            coursesCreated: 7,
-            students: 142,
-            completionRate: "92%",
+            firstName: "Utilisateur",
+            lastName: "Connecté",
+            email: "",
+            role: "etudiant",
+            roleText: "Étudiant",
+            bio: "Apprenant chez EduSkills Academy.",
+            phone: "",
+            birthdate: "N/A",
+            gender: "N/A",
+            specialization: "N/A",
+            organization: "EduSkills Academy",
+            experience: "N/A",
+            website: "N/A",
+            country: "Maroc",
+            city: "Casablanca",
+            address: "",
+            zipCode: "",
+            timezone: "UTC+1",
+            memberSince: "2025",
+            coursesCreated: 0,
+            students: 0,
+            completionRate: "0%",
             avatar: null
         };
 
         // Données des cours de l'utilisateur
-        const userCourses = [{
-            id: 1,
-            title: "Les qualités et les défauts d'une personne",
-            category: "competences",
-            status: "published",
-            enrolled: true,
-            completed: true,
-            progress: 100,
-            students: 45,
-            rating: 4.8,
-            image: "images/cours/qualites-defauts.jpg"
-        }, {
-            id: 2,
-            title: "Le schéma de communication",
-            category: "communication",
-            status: "published",
-            enrolled: true,
-            completed: false,
-            progress: 65,
-            students: 32,
-            rating: 4.5,
-            image: "images/cours/schema-communication.jpg"
-        }, {
-            id: 3,
-            title: "Comment faire la gestion d'équipe",
-            category: "gestion",
-            status: "draft",
-            enrolled: false,
-            completed: false,
-            progress: 0,
-            students: 0,
-            rating: 0,
-            image: "images/cours/gestion-equipe.jpg"
-        }, {
-            id: 4,
-            title: "Les droits et les devoirs au travail",
-            category: "droit",
-            status: "published",
-            enrolled: true,
-            completed: false,
-            progress: 30,
-            students: 28,
-            rating: 4.7,
-            image: "images/cours/droits-devoirs.jpg"
-        }, {
-            id: 5,
-            title: "L'écoute active",
-            category: "communication",
-            status: "published",
-            enrolled: true,
-            completed: true,
-            progress: 100,
-            students: 37,
-            rating: 4.9,
-            image: "images/cours/ecoute-active.jpg"
-        }];
+        let userCourses = [];
 
         // Données d'activité récente
         const recentActivity = [{
@@ -1528,20 +1467,147 @@
 
             // Initialiser
             function init() {
-                // Charger les données de l'utilisateur
-                loadUserData();
+                // Fetch user from database
+                fetch('/api/auth/me')
+                    .then(res => res.json())
+                    .then(authData => {
+                        if (!authData.user) {
+                            window.location.href = 'login.html';
+                            return;
+                        }
 
-                // Configurer la navigation
-                setupNavigation();
+                        const user = authData.user;
 
-                // Charger les cours de l'utilisateur
-                loadUserCourses();
+                        // Map database values to userData
+                        userData.id = user.id;
+                        userData.firstName = user.prenom;
+                        userData.lastName = user.nom;
+                        userData.email = user.email;
+                        userData.role = user.role;
+                        userData.roleText = user.role === 'prof' ? 'Professeur' : 'Étudiant';
+                        userData.bio = user.bio || "Apprenant chez EduSkills Academy.";
+                        userData.specialization = user.specialization || "Informatique";
+                        userData.phone = user.phone || "+212 6 00 00 00 00";
+                        userData.avatar = user.avatar || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80";
 
-                // Charger l'activité récente
-                loadRecentActivity();
+                        // Load courses to compute real progress
+                        return fetch('/api/courses')
+                            .then(res => res.json())
+                            .then(courses => {
+                                const enrolledList = user.enrolledCourses || [];
+                                const progressList = user.progress || {};
 
-                // Configurer les événements
-                setupEventListeners();
+                                userCourses = [];
+                                let totalProgress = 0;
+                                let completedCount = 0;
+
+                                courses.forEach((course, index) => {
+                                    const progressVal = progressList[course.id] || 0;
+                                    const enrolled = enrolledList.includes(course.id) || progressVal > 0;
+                                    const completed = progressVal === 100;
+
+                                    if (enrolled) {
+                                        totalProgress += progressVal;
+                                        if (completed) completedCount++;
+                                    }
+
+                                    userCourses.push({
+                                        id: index + 1,
+                                        title: course.title,
+                                        category: course.id,
+                                        status: "published",
+                                        enrolled: enrolled,
+                                        completed: completed,
+                                        progress: progressVal,
+                                        students: Math.floor(Math.random() * 40) + 15,
+                                        rating: (Math.random() * 0.4 + 4.6).toFixed(1),
+                                        image: `https://images.unsplash.com/photo-${1516321318423-f06f85e504b3 + index}?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80`
+                                    });
+                                });
+
+                                const enrolledCount = userCourses.filter(c => c.enrolled).length;
+                                const completionPercent = enrolledCount > 0 ? Math.round(totalProgress / enrolledCount) : 0;
+
+                                userData.coursesCreated = user.role === 'prof' ? 12 : enrolledCount;
+                                userData.students = user.role === 'prof' ? 142 : 0;
+                                userData.completionRate = `${completionPercent}%`;
+
+                                // Update global completion fill
+                                const globalProgFill = document.querySelector('.progress-fill');
+                                const globalProgText = document.querySelector('.progress-info span:last-child');
+                                if (globalProgFill && globalProgText) {
+                                    globalProgFill.style.width = `${completionPercent}%`;
+                                    globalProgText.textContent = `${completionPercent}%`;
+                                }
+
+                                // Update dashboard stats elements
+                                const engRate = document.getElementById('engagementRate');
+                                if (engRate) engRate.textContent = user.role === 'prof' ? '87%' : `${completionPercent}%`;
+
+                                const learnTime = document.getElementById('learningTime');
+                                if (learnTime) learnTime.textContent = user.role === 'prof' ? '42h' : `${enrolledCount * 4}h`;
+
+                                const certCount = document.getElementById('certificationsCount');
+                                if (certCount) certCount.textContent = completedCount;
+
+                                // Sync the settings form fields to backend values
+                                document.getElementById('settingsFirstName').value = userData.firstName;
+                                document.getElementById('settingsLastName').value = userData.lastName;
+                                document.getElementById('settingsEmail').value = userData.email;
+                                document.getElementById('settingsPhone').value = userData.phone;
+                                document.getElementById('settingsBio').value = userData.bio;
+
+                                // Render UI
+                                loadUserData();
+                                setupNavigation();
+                                loadUserCourses();
+                                loadRecentActivity();
+                                setupEventListeners();
+
+                                // Load dynamic badges
+                                fetch('/api/users/analytics')
+                                    .then(res => res.json())
+                                    .then(analytics => {
+                                        const badgesContainer = document.getElementById('profile-badges-container');
+                                        if (badgesContainer) {
+                                            if (!analytics.badges || analytics.badges.length === 0) {
+                                                badgesContainer.innerHTML = `
+                                                    <div style="display: flex; gap: 12px; align-items: center;">
+                                                        <div style="width: 40px; height: 40px; background-color: #757575; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                                            <i class="fas fa-graduation-cap"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h4 style="margin: 0; font-size: 0.95rem; color: var(--text-color);">Novice EduSkills</h4>
+                                                            <p style="margin: 2px 0 0; color: var(--text-light); font-size: 0.75rem;">Bienvenue à l'Academy !</p>
+                                                        </div>
+                                                    </div>
+                                                `;
+                                            } else {
+                                                badgesContainer.innerHTML = analytics.badges.map(b => `
+                                                    <div style="display: flex; gap: 12px; align-items: center; background: #fafbfc; padding: 10px; border-radius: 8px; border: 1px solid #f0f1f2; transition: transform 0.2s;" onmouseenter="this.style.transform='scale(1.03)'" onmouseleave="this.style.transform='scale(1)'">
+                                                        <div style="width: 42px; height: 42px; background-color: ${b.color}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));">
+                                                            <i class="fas ${b.icon}"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h4 style="margin: 0; font-size: 0.95rem; color: var(--text-color);">${b.name}</h4>
+                                                            <p style="margin: 2px 0 0; color: var(--text-light); font-size: 0.75rem;">${b.desc}</p>
+                                                        </div>
+                                                    </div>
+                                                `).join('');
+                                            }
+                                        }
+                                    })
+                                    .catch(err => console.error("Error loading profile badges:", err));
+                            });
+                    })
+                    .catch(err => {
+                        console.error("Dynamic initialization error:", err);
+                        loadUserData();
+                        setupNavigation();
+                        loadUserCourses();
+                        loadRecentActivity();
+                        setupEventListeners();
+                    });
             }
 
             // Charger les données de l'utilisateur
@@ -1988,20 +2054,41 @@
                 }
             }
 
-            // Sauvegarder les paramètres
+            // Sauvegarder les paramètres dans la base de données
             function saveSettings() {
-                // Mettre à jour les données de l'utilisateur
-                userData.firstName = document.getElementById('settingsFirstName').value;
-                userData.lastName = document.getElementById('settingsLastName').value;
-                userData.email = document.getElementById('settingsEmail').value;
-                userData.phone = document.getElementById('settingsPhone').value;
-                userData.bio = document.getElementById('settingsBio').value;
+                const settingsData = {
+                    nom: document.getElementById('settingsLastName').value.trim(),
+                    prenom: document.getElementById('settingsFirstName').value.trim(),
+                    bio: document.getElementById('settingsBio').value.trim(),
+                    phone: document.getElementById('settingsPhone').value.trim(),
+                    avatar: userData.avatar
+                };
 
-                // Mettre à jour l'affichage
-                loadUserData();
+                fetch('/api/auth/profile', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(settingsData)
+                })
+                .then(res => {
+                    if (!res.ok) throw new Error("Erreur de sauvegarde");
+                    return res.json();
+                })
+                .then(data => {
+                    userData.firstName = data.user.prenom;
+                    userData.lastName = data.user.nom;
+                    userData.bio = data.user.bio;
+                    userData.phone = data.user.phone;
+                    localStorage.setItem('jobintech_user', JSON.stringify(data.user));
 
-                // Afficher un message de succès
-                alert('Paramètres sauvegardés avec succès !');
+                    loadUserData();
+                    alert('Paramètres sauvegardés avec succès sur le serveur !');
+                })
+                .catch(err => {
+                    console.error("Save profile error:", err);
+                    alert("Impossible d'enregistrer les paramètres sur le serveur.");
+                });
             }
 
             // Annuler les modifications des paramètres

@@ -222,12 +222,12 @@ function loadResumes() {
     const resumeContent = `
         <div class="resume-header">
             <h1>Résumé des modèles de communication</h1>
-            <p>Synthèse des modules de formation JobInTech</p>
+            <p>Synthèse des modules de formation EduSkills</p>
         </div>
         
         <div class="resume-content">
             <h2>Introduction</h2>
-            <p>Ce document présente une synthèse des principaux modèles de communication étudiés dans le cadre de la formation des enseignants de JobInTech.</p>
+            <p>Ce document présente une synthèse des principaux modèles de communication étudiés dans le cadre de la formation des enseignants d'EduSkills.</p>
             
             <h3>1. Modèle de Shannon et Weaver (1948)</h3>
             <p>Modèle linéaire basé sur la théorie de l'information :</p>
@@ -333,7 +333,7 @@ function openCours(id) {
 
 // Initialisation quand la page est chargée
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('Site JobInTech Éducation chargé');
+    console.log('Site EduSkills Academy chargé');
 
     // Vérifier si l'utilisateur est connecté (simulation)
     const userLoggedIn = localStorage.getItem('jobintech_user_logged');

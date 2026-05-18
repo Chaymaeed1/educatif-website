@@ -10,13 +10,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // Questions/réponses prédéfinies
     const chatbotResponses = {
         "bonjour": "Bonjour ! Comment puis-je vous aider aujourd'hui ?",
-        "salut": "Salut ! Je suis l'assistant de JobInTech. Posez-moi vos questions sur les modèles de communication.",
+        "salut": "Salut ! Je suis l'assistant d'EduSkills. Posez-moi vos questions sur les modèles de communication.",
         "modèle de communication": "Les modèles de communication sont des représentations théoriques qui décrivent le processus de communication. Les plus connus sont ceux de Shannon et Weaver, Jakobson, et Schramm.",
         "shannon": "Le modèle de Shannon et Weaver (1948) est un modèle linéaire qui comprend un émetteur, un message, un canal, un récepteur et le bruit. C'est l'un des premiers modèles de communication.",
         "jakobson": "Le modèle de Jakobson (1960) identifie six fonctions du langage : référentielle, émotive, conative, phatique, métalinguistique et poétique.",
         "cours": "Les cours disponibles couvrent : Introduction aux modèles de communication, Modèles linéaires et interactifs, Communication numérique et pédagogie, et d'autres modules. Consultez la page 'Cours' pour plus de détails.",
         "inscription": "Pour vous inscrire, cliquez sur 'Inscription' dans le menu de navigation et remplissez le formulaire.",
-        "professeur": "Cette formation est destinée aux enseignants de JobInTech. Pour y accéder, vous devez vous inscrire avec votre email professionnel.",
+        "professeur": "Cette formation est destinée aux enseignants d'EduSkills. Pour y accéder, vous devez vous inscrire avec votre email professionnel.",
         "éducation": "Dans le contexte éducatif, la communication est essentielle pour la transmission des connaissances, la gestion de classe et les interactions avec les élèves et les parents.",
         "objectif": "Les objectifs de cette formation sont : 1) Comprendre les modèles de communication, 2) Appliquer ces modèles en contexte éducatif, 3) Améliorer les compétences communicationnelles des enseignants.",
         "aide": "Je peux vous aider avec : les modèles de communication, les cours disponibles, l'inscription, et les objectifs de la formation. Posez-moi une question spécifique !",
@@ -65,11 +65,32 @@ document.addEventListener('DOMContentLoaded', function() {
         // Effacer le champ de saisie
         chatbotInput.value = '';
 
-        // Simuler un délai de réponse
-        setTimeout(() => {
-            const response = getChatbotResponse(message);
-            addMessage(response, 'bot');
-        }, 1000);
+        // Appel dynamique à notre API backend
+        fetch('/api/chatbot', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ message: message })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.reply) {
+                // Remplacer les retours à la ligne par des balises br pour l'affichage HTML
+                const formattedReply = data.reply.replace(/\n/g, '<br>');
+                addMessage(formattedReply, 'bot');
+            } else {
+                addMessage("Désolé, je ne parviens pas à traiter votre demande pour le moment.", 'bot');
+            }
+        })
+        .catch(err => {
+            console.error("Chatbot API Error:", err);
+            // Simuler un délai de réponse avec le moteur local
+            setTimeout(() => {
+                const response = getChatbotResponse(message);
+                addMessage(response, 'bot');
+            }, 500);
+        });
     }
 
     // Ajouter un message à l'interface
@@ -107,7 +128,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Réponse par défaut
         const defaultResponses = [
             "Je ne suis pas sûr de comprendre. Pouvez-vous reformuler votre question ?",
-            "Je suis spécialisé dans les modèles de communication et la formation JobInTech. Pouvez-vous poser une question sur ce sujet ?",
+            "Je suis spécialisé dans les modèles de communication et la formation EduSkills. Pouvez-vous poser une question sur ce sujet ?",
             "Désolé, je n'ai pas d'information sur cela. Essayez de poser une question sur les modèles de communication ou les cours disponibles.",
             "Pourriez-vous préciser votre question ? Je peux vous aider avec les modèles de communication, les cours, ou l'inscription."
         ];

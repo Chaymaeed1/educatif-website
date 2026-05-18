@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Éditeur de Cours - JobInTech Éducation</title>
+    <title>Éditeur de Cours - EduSkills Academy</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -292,8 +292,8 @@
     <nav class="navbar">
         <div class="container nav-container">
             <a href="index.html" class="logo">
-                <div class="logo-icon">JT</div>
-                <span>JobInTech<span class="logo-highlight">Édu</span></span>
+                <div class="logo-icon">ES</div>
+                <span>EduSkills<span class="logo-highlight">Maroc</span></span>
             </a>
             <ul class="nav-menu">
                 <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
@@ -1047,14 +1047,55 @@
                 this.course.publishedAt = new Date().toISOString();
                 this.course.updatedAt = new Date().toISOString();
 
-                // Sauvegarder
-                this.saveToCourseList();
+                // Dynamic server course payload integration
+                const coursePayload = {
+                    title: this.course.title,
+                    category: this.course.category || "Soft Skills",
+                    icon: "fa-graduation-cap",
+                    description: this.course.description,
+                    concept: this.course.description,
+                    points: {
+                        title1: "Concepts clés",
+                        items1: ["Comprendre les enjeux de ce module", "Maîtriser les applications concrètes"],
+                        title2: "Applications",
+                        items2: ["Cas pratiques en entreprise", "Mise en situation réelle"]
+                    },
+                    conclusion: "Félicitations pour avoir suivi ce module. Poursuivez votre formation !",
+                    quiz: [
+                        {
+                            question: `Qu'avez-vous appris dans le cours "${this.course.title}" ?`,
+                            options: [
+                                "Des compétences comportementales (soft skills) essentielles",
+                                "Rien de particulier",
+                                "Des théories dépassées"
+                            ],
+                            answer: 0
+                        }
+                    ]
+                };
 
-                // Effacer le cours en cours d'édition
-                localStorage.removeItem('jobintech_current_course');
-
-                // Afficher la modal de succès
-                document.getElementById('publishModal').style.display = 'flex';
+                fetch('/api/courses', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(coursePayload)
+                })
+                .then(res => {
+                    if (!res.ok) {
+                        return res.json().then(err => { throw new Error(err.error || "Erreur de publication"); });
+                    }
+                    return res.json();
+                })
+                .then(data => {
+                    // Success!
+                    localStorage.removeItem('jobintech_current_course');
+                    document.getElementById('publishModal').style.display = 'flex';
+                })
+                .catch(err => {
+                    console.error("Publish course error:", err);
+                    alert("Impossible de publier le cours sur le serveur: " + err.message);
+                });
             }
 
             cancelEditing() {
